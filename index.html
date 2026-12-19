@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nagarajan M — Cybersecurity, Python &amp; Cloud Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Nagarajan M, B.Tech Information Technology student at KPRIET and Co-Founder of Nexavanta Tech Solutions, focused on Cybersecurity, Python development, and Cloud & DevOps."
+    />
+    <meta name="author" content="Nagarajan M" />
+    <meta name="theme-color" content="#0A1628" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nagarajan M — Cybersecurity, Python &amp; Cloud Portfolio" />
+    <meta
+      property="og:description"
+      content="From electronics and embedded systems to cybersecurity, Python development, and cloud. Campus placement portfolio of Nagarajan M (Coimbatore)."
+    />
+    <meta property="og:image" content="/images/og-profile.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nagarajan M — Cybersecurity, Python &amp; Cloud" />
+    <meta
+      name="twitter:description"
+      content="Campus placement portfolio of Nagarajan M — B.Tech IT student, Co-Founder of Nexavanta Tech Solutions."
+    />
+    <meta name="twitter:image" content="/images/og-profile.webp" />
+
+    <!-- Preload LCP portrait -->
+    <link rel="preload" as="image" href="/images/profile.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : true;
+          if (!saved && !prefersDark) isDark = true; // default dark navy aesthetic
+          document.documentElement.classList.toggle('dark', isDark);
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#0A1628' : '#F6F8FB');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

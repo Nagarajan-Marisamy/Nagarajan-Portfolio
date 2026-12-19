@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 380" width="450" height="380" role="img" aria-label="Nexavanta icon">
+  <g transform="translate(10 10) scale(1.0)">
+  <clipPath id="foot"><polygon points="0,0 450,0 450,380 200,380 200,288 0,288"/></clipPath>
+  <g fill="none" stroke="#15397C" stroke-linecap="butt">
+    <rect x="48" y="42" width="252" height="272" rx="44" stroke-width="22"/>
+    <g stroke-width="14"><path d="M104.5,44 V6 M104.5,312 V354"/><path d="M149.5,44 V6 M149.5,312 V354"/><path d="M194.5,44 V6 M194.5,312 V354"/><path d="M239.5,44 V6 M239.5,312 V354"/><path d="M48,110.5 H6"/><path d="M48,155.5 H6"/><path d="M48,200.5 H6"/><path d="M48,245.5 H6"/></g>
+    <path d="M84,300 L168,90 L402,300" stroke-width="34" stroke-linejoin="miter" stroke-miterlimit="6" clip-path="url(#foot)"/>
+  </g>
+  <g fill="#25D63A" stroke="#25D63A">
+    <path d="M106,284 L150,178 L196,262 L350,92" fill="none" stroke-width="26" stroke-linejoin="miter" stroke-miterlimit="6"/>
+    <polygon points="410.4,25.3 314.4,59.8 385.6,124.2" stroke="none"/>
+  </g>
+</g>
+</svg>
