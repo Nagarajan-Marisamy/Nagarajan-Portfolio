@@ -6,16 +6,20 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { useTheme } from './hooks/useTheme';
 import { HeroSection } from './components/HeroSection';
+import { portfolio } from './data/portfolio';
+import { getRouteTitle, routeLoaders } from './routes';
 
-const AboutSection = lazy(() => import('./components/AboutSection'));
-const SkillsSection = lazy(() => import('./components/SkillsSection'));
-const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
-const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
-const CertificationsSection = lazy(() => import('./components/CertificationsSection'));
-const ContactSection = lazy(() => import('./components/ContactSection'));
-const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
-const ResumePage = lazy(() => import('./pages/ResumePage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const AboutSection = lazy(routeLoaders.about);
+const SkillsSection = lazy(routeLoaders.skills);
+const ProjectsSection = lazy(routeLoaders.projects);
+const ExperiencePage = lazy(routeLoaders.experience);
+const CertificationsSection = lazy(routeLoaders.certifications);
+const ContactSection = lazy(routeLoaders.contact);
+const CertificatesPage = lazy(routeLoaders.certificates);
+const ResumePage = lazy(routeLoaders.resume);
+const NotFoundPage = lazy(routeLoaders.notFound);
+
+const SITE_ORIGIN = 'https://nagarajanm-portfolio.vercel.app';
 
 function RouteLoader() {
   return (
@@ -31,6 +35,12 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    document.title = getRouteTitle(location.pathname, portfolio.certificates.length);
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `${SITE_ORIGIN}${location.pathname === '/' ? '/' : location.pathname}`;
+    }
   }, [location.pathname]);
 
   return (

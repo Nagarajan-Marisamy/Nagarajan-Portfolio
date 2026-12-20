@@ -210,7 +210,7 @@ export function ContactSection() {
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
                     {portfolio.contact.formEndpoint
                       ? 'Messages go straight to my inbox.'
-                      : 'Opens a pre-filled draft in your email app (add a Formspree/Web3Forms endpoint in src/data/portfolio.ts to submit directly).'}
+                      : 'Opens a pre-filled draft in your email app for quick sending.'}
                   </p>
                 </div>
 

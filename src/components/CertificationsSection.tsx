@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Maximize2 } from 'lucide-react';
+import { ArrowRight, Award, ExternalLink, Maximize2 } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { Lightbox, type LightboxImage } from './Lightbox';
 import { Reveal } from './Reveal';
 
 export function CertificationsSection() {
-  const [selected, setSelected] = useState<LightboxImage | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const topSix = portfolio.certificates.filter((c) => c.featured).slice(0, 6);
+
+  const lightboxItems: LightboxImage[] = topSix.map((cert) => ({
+    src: cert.full,
+    alt: `${cert.title} certificate from ${cert.issuer}`,
+    title: cert.title,
+    subtitle: `${cert.issuer} · ${cert.date}${cert.validity ? ` (${cert.validity})` : ''}`,
+    width: cert.fullWidth,
+    height: cert.fullHeight,
+  }));
 
   return (
     <section
@@ -50,16 +59,7 @@ export function CertificationsSection() {
               <article className="surface-card flex h-full flex-col overflow-hidden rounded-2xl">
                 <button
                   type="button"
-                  onClick={() =>
-                    setSelected({
-                      src: cert.full,
-                      alt: `${cert.title} certificate from ${cert.issuer}`,
-                      title: cert.title,
-                      subtitle: `${cert.issuer} · ${cert.date}${cert.validity ? ` (${cert.validity})` : ''}`,
-                      width: cert.fullWidth,
-                      height: cert.fullHeight,
-                    })
-                  }
+                  onClick={() => setSelectedIndex(idx)}
                   className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-white cursor-pointer"
                   aria-label={`View full certificate: ${cert.title}`}
                 >
@@ -93,11 +93,24 @@ export function CertificationsSection() {
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                     <span>{cert.issuer}</span>
-                    {cert.validity && (
-                      <span className="font-mono text-[11px] text-[var(--highlight-green)]">
-                        {cert.validity}
-                      </span>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {cert.validity && (
+                        <span className="font-mono text-[11px] text-[var(--highlight-green)]">
+                          {cert.validity}
+                        </span>
+                      )}
+                      {cert.verifyUrl && (
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-underline inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-strong)]"
+                        >
+                          Verify
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>
@@ -106,7 +119,13 @@ export function CertificationsSection() {
         </div>
       </div>
 
-      <Lightbox image={selected} onClose={() => setSelected(null)} />
+      <Lightbox
+        image={selectedIndex !== null ? lightboxItems[selectedIndex] : null}
+        items={lightboxItems}
+        currentIndex={selectedIndex ?? 0}
+        onNavigate={(nextIndex) => setSelectedIndex(nextIndex)}
+        onClose={() => setSelectedIndex(null)}
+      />
     </section>
   );
 }

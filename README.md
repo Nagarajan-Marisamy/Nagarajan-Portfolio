@@ -55,7 +55,7 @@ Build output goes to `dist/`.
 ## Current TODOs
 
 - **Direct contact form endpoint:** Create a free [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) form and paste its URL into `portfolio.contact.formEndpoint` in `src/data/portfolio.ts` so messages submit directly without opening `mailto:`.
-- **Deployed URL for SEO:** Replace `https://YOUR-DOMAIN.vercel.app` in `public/sitemap.xml`, uncomment the `Sitemap:` line in `public/robots.txt`, and update `og:image` / `twitter:image` in `index.html` to your live HTTPS URL.
+- **Certificate verification links:** Add optional `verifyUrl` links to entries in `portfolio.certificates` (`src/data/portfolio.ts`) to display a one-click `Verify` link on cards.
 - **IoT Wearable live URL:** Add the deployed Vercel URL to `portfolio.projects[2].liveUrl` in `src/data/portfolio.ts` if you want a live demo link alongside the GitHub repo.
 - **Nexavanta website consistency:** `nexavanta.me` currently lists only Nitheesh P in its public metadata; consider updating `nexavanta.me` to list Nagarajan M as Co-Founder so recruiters clicking through see matching details.
 - **Salzer internship date consistency:** `resume.pdf` lists `May 2025 – Jun 2025`, while `Linkedin.pdf` lists `May 2025 (1 month)`. Consider aligning both.

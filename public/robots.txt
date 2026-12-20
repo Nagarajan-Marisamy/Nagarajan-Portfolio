@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-# TODO: Uncomment after replacing YOUR-DOMAIN.vercel.app in sitemap.xml
-# Sitemap: https://YOUR-DOMAIN.vercel.app/sitemap.xml
+Sitemap: https://nagarajanm-portfolio.vercel.app/sitemap.xml

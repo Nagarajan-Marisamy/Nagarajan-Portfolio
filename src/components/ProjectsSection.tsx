@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Github, Lightbulb, Maximize2, Terminal } from 'lucide-react';
+import { Check, Copy, ExternalLink, Github, Lightbulb, Maximize2, Terminal } from 'lucide-react';
 import { portfolio, type ProjectItem } from '../data/portfolio';
 import { Lightbox, type LightboxImage } from './Lightbox';
 import { Reveal } from './Reveal';
@@ -8,14 +8,34 @@ import { TiltCard } from './TiltCard';
 function ProjectCard({
   project,
   index,
-  onOpenImage,
+  onOpenGallery,
 }: {
   project: ProjectItem;
   index: number;
-  onOpenImage: (img: LightboxImage) => void;
+  onOpenGallery: (items: LightboxImage[], startIndex: number) => void;
 }) {
   const [activeShot, setActiveShot] = useState(0);
+  const [copiedCmd, setCopiedCmd] = useState(false);
   const currentShot = project.screenshots[activeShot];
+
+  const handleCopySnippet = async () => {
+    try {
+      await navigator.clipboard.writeText(project.codeSnippet);
+      setCopiedCmd(true);
+      window.setTimeout(() => setCopiedCmd(false), 1800);
+    } catch {
+      // Clipboard blocked
+    }
+  };
+
+  const galleryItems: LightboxImage[] = project.screenshots.map((shot) => ({
+    src: shot.src,
+    alt: shot.alt,
+    title: project.title,
+    subtitle: shot.caption,
+    width: shot.width,
+    height: shot.height,
+  }));
 
   return (
     <Reveal delay={index * 0.05}>
@@ -115,16 +135,7 @@ function ProjectCard({
               <>
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenImage({
-                      src: currentShot.src,
-                      alt: currentShot.alt,
-                      title: project.title,
-                      subtitle: currentShot.caption,
-                      width: currentShot.width,
-                      height: currentShot.height,
-                    })
-                  }
+                  onClick={() => onOpenGallery(galleryItems, activeShot)}
                   className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-left cursor-pointer"
                   aria-label={`Expand screenshot: ${currentShot.caption}`}
                 >
@@ -181,9 +192,29 @@ function ProjectCard({
               </div>
             )}
 
-            <div className="rounded-lg border border-[var(--border-subtle)] bg-[#060E1A] px-3.5 py-2 font-mono text-[11px] text-slate-300 overflow-x-auto">
-              <span className="text-[#14B8A6] select-none">$ </span>
-              <span>{project.codeSnippet}</span>
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#060E1A] px-3.5 py-2 font-mono text-[11px] text-slate-300">
+              <div className="min-w-0 overflow-x-auto whitespace-nowrap">
+                <span className="text-[#14B8A6] select-none">$ </span>
+                <span>{project.codeSnippet}</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopySnippet}
+                aria-label={copiedCmd ? 'Copied command' : `Copy ${project.title} command`}
+                className="btn-press inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-slate-900/90 px-2 py-1 text-[10px] text-slate-200 hover:border-[#14B8A6] hover:text-[#5EEAD4] cursor-pointer"
+              >
+                {copiedCmd ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#4ADE80]" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" aria-hidden="true" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
@@ -193,7 +224,7 @@ function ProjectCard({
 }
 
 export function ProjectsSection() {
-  const [selectedImage, setSelectedImage] = useState<LightboxImage | null>(null);
+  const [gallery, setGallery] = useState<{ items: LightboxImage[]; index: number } | null>(null);
 
   return (
     <section
@@ -223,13 +254,21 @@ export function ProjectsSection() {
               key={project.id}
               project={project}
               index={index}
-              onOpenImage={setSelectedImage}
+              onOpenGallery={(items, startIndex) => setGallery({ items, index: startIndex })}
             />
           ))}
         </div>
       </div>
 
-      <Lightbox image={selectedImage} onClose={() => setSelectedImage(null)} />
+      <Lightbox
+        image={gallery ? gallery.items[gallery.index] : null}
+        items={gallery?.items}
+        currentIndex={gallery?.index ?? 0}
+        onNavigate={(nextIndex) =>
+          setGallery((prev) => (prev ? { ...prev, index: nextIndex } : null))
+        }
+        onClose={() => setGallery(null)}
+      />
     </section>
   );
 }

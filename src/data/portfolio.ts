@@ -77,6 +77,7 @@ export interface CertificateItem {
   validity?: string;
   category: CertificateCategory;
   featured: boolean;
+  verifyUrl?: string;
   thumb: string;
   full: string;
   thumbWidth: number;

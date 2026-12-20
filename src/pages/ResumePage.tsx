@@ -6,10 +6,6 @@ import { portfolio } from '../data/portfolio';
 export function ResumePage() {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Resume — Nagarajan M';
-    return () => {
-      document.title = 'Nagarajan M — Cybersecurity, Python & Cloud Portfolio';
-    };
   }, []);
 
   const topCerts = portfolio.certificates.filter((c) => c.featured);
