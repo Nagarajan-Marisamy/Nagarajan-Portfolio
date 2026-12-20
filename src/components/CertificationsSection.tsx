@@ -26,7 +26,7 @@ export function CertificationsSection() {
                 id="certifications-heading"
                 className="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
               >
-                Credentials &amp; simulations
+                Credentials &amp; certifications
               </h1>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--text-muted)]">
                 Showing my top 6 credentials here. Click any certificate to inspect the full copy.

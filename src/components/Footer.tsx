@@ -46,7 +46,7 @@ export function Footer({ isDark }: FooterProps) {
                 Projects
               </Link>
               <Link to="/certificates" className="link-underline hover:text-[var(--text-primary)]">
-                Certificates (21)
+                Certificates ({portfolio.certificates.length})
               </Link>
               <Link to="/resume" className="link-underline hover:text-[var(--text-primary)]">
                 Resume

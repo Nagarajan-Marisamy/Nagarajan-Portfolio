@@ -14,7 +14,7 @@ export function CertificatesPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'All Certifications (21) — Nagarajan M';
+    document.title = `All Certifications (${portfolio.certificates.length}) — Nagarajan M`;
     return () => {
       document.title = 'Nagarajan M — Cybersecurity, Python & Cloud Portfolio';
     };
