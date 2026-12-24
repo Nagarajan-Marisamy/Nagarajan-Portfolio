@@ -64,6 +64,10 @@ export function ResumePage() {
               <a href={portfolio.contact.github} target="_blank" rel="noopener noreferrer" className="underline">
                 {portfolio.contact.githubLabel}
               </a>
+              <span>/</span>
+              <a href="https://nagarajan.nexavanta.me/" target="_blank" rel="noopener noreferrer" className="underline">
+                nagarajan.nexavanta.me
+              </a>
             </p>
           </header>
 
