@@ -1,36 +1,107 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Moon, Sun } from '@phosphor-icons/react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
 import { portfolio } from '../data/portfolio';
 import { prefetchRoute } from '../routes';
 
-const NAV_LINKS = [
-  { label: 'Home', to: '/', match: ['/'] },
-  { label: 'Projects', to: '/projects', match: ['/projects'] },
-  { label: 'About', to: '/about', match: ['/about'] },
-  { label: 'Skills', to: '/skills', match: ['/skills'] },
-  { label: 'Experience', to: '/experience', match: ['/experience', '/leadership'] },
-  { label: 'Certifications', to: '/certifications', match: ['/certifications', '/certificates'] },
-  { label: 'Contact', to: '/contact', match: ['/contact'] },
+interface NavLinkItem {
+  label: string;
+  to: string;
+  sectionId?: string;
+  match: string[];
+}
+
+const NAV_LINKS: NavLinkItem[] = [
+  { label: 'Home', to: '/', sectionId: 'home', match: ['/'] },
+  { label: 'Projects', to: '/projects', sectionId: 'projects', match: ['/projects'] },
+  { label: 'About', to: '/about', sectionId: 'about', match: ['/about'] },
+  { label: 'Skills', to: '/skills', sectionId: 'skills', match: ['/skills'] },
+  { label: 'Experience', to: '/experience', sectionId: 'experience', match: ['/experience', '/leadership'] },
+  { label: 'Certifications', to: '/certifications', sectionId: 'certifications', match: ['/certifications', '/certificates'] },
+  { label: 'Contact', to: '/contact', sectionId: 'contact', match: ['/contact'] },
   { label: 'Resume', to: '/resume', match: ['/resume'] },
+];
+
+const HOME_SECTION_IDS = [
+  'home',
+  'projects',
+  'about',
+  'skills',
+  'experience',
+  'leadership',
+  'certifications',
+  'contact',
 ];
 
 const BASE_EASE = [0.22, 1, 0.36, 1] as const;
 
-interface NavbarProps {
-  isDark: boolean;
-  toggleTheme: () => void;
-}
-
-export function Navbar({ isDark, toggleTheme }: NavbarProps) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
   const headerRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const prefersReduced = useReducedMotion();
 
+  // Rainbow scroll progress indicator along top edge
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     setMenuOpen(false);
+  }, [location.pathname]);
+
+  // Live scroll spy when on the home page ("/")
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+
+    const resolveActive = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = 'home';
+
+      for (const id of HOME_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
+          current = id === 'leadership' ? 'experience' : id;
+        }
+      }
+
+      // Snap to Contact when scrolled right to the bottom of the document
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        current = 'contact';
+      }
+
+      setActiveSection(current);
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        resolveActive();
+      });
+    };
+
+    resolveActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [location.pathname]);
 
   useEffect(() => {
@@ -49,76 +120,97 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
     };
   }, [menuOpen]);
 
+  const isNavItemActive = (item: NavLinkItem) => {
+    if (location.pathname === '/') {
+      return item.sectionId === activeSection;
+    }
+    return item.match.includes(location.pathname);
+  };
+
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, item: NavLinkItem) => {
+    setMenuOpen(false);
+    // Smooth scroll straight to section when already on the full home page
+    if (location.pathname === '/' && item.sectionId) {
+      e.preventDefault();
+      if (item.sectionId === 'home') {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        setActiveSection('home');
+        return;
+      }
+      const target = document.getElementById(item.sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        setActiveSection(item.sectionId);
+      }
+    }
+  };
+
   return (
     <header
       ref={headerRef}
-      className="no-print fixed inset-x-0 top-4 z-50 px-4 sm:px-6 pointer-events-none"
+      className="no-print fixed inset-x-0 top-0 z-50 pointer-events-none"
     >
-      {/* Floating compact translucent pill centered off the top edge */}
-      <nav
-        aria-label="Primary navigation"
-        className="glass-nav pointer-events-auto mx-auto flex h-12 w-full lg:w-fit items-center justify-between gap-4 rounded-full px-3 sm:px-4"
-      >
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-[var(--text-primary)] shrink-0 pr-2"
+      {/* Razor thin colorful scroll progress bar */}
+      <motion.div
+        aria-hidden="true"
+        className="aurora-bar h-[2px] w-full origin-left"
+        style={{ scaleX }}
+      />
+
+      <div className="px-4 pt-3 sm:px-6">
+        {/* Floating centered iridescent glass pill */}
+        <nav
+          aria-label="Primary navigation"
+          className="glass-nav pointer-events-auto mx-auto flex h-12 w-full lg:w-fit items-center justify-between gap-4 rounded-full px-3 sm:px-4"
         >
-          <img
-            src={portfolio.meta.photo.src}
-            alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7 rounded-full border border-[var(--border-strong)] object-cover object-top"
-          />
-          <span className="title-4 whitespace-nowrap">{portfolio.meta.name}</span>
-        </Link>
-
-        {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((item) => {
-            const active = item.match.includes(location.pathname);
-            return (
-              <li key={item.to} className="relative">
-                <Link
-                  to={item.to}
-                  aria-current={active ? 'page' : undefined}
-                  onMouseEnter={() => prefetchRoute(item.to)}
-                  onFocus={() => prefetchRoute(item.to)}
-                  className={`relative inline-flex items-center rounded-full px-3 py-1.5 title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    active
-                      ? 'text-[var(--text-primary)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="active-nav-pill"
-                      transition={{ duration: 0.45, ease: BASE_EASE }}
-                      className="surface-elevated absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex items-center gap-2 pl-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+          <Link
+            to="/"
+            onClick={(e) => handleLinkClick(e, NAV_LINKS[0])}
+            className="inline-flex items-center gap-2 text-[var(--text-primary)] shrink-0 pr-2"
           >
-            {isDark ? (
-              <Sun className="h-4 w-4" weight="regular" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" weight="regular" aria-hidden="true" />
-            )}
-          </button>
+            <img
+              src={portfolio.meta.photo.src}
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-full border border-[var(--border-accent)] object-cover object-top"
+            />
+            <span className="title-4 whitespace-nowrap">{portfolio.meta.name}</span>
+          </Link>
 
-          {/* Animated two line menu toggle transforming between open and close */}
+          {/* Desktop links with gliding scroll spy active pill */}
+          <ul className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((item) => {
+              const active = isNavItemActive(item);
+              return (
+                <li key={item.to} className="relative">
+                  <Link
+                    to={item.to}
+                    aria-current={active ? 'page' : undefined}
+                    onMouseEnter={() => prefetchRoute(item.to)}
+                    onFocus={() => prefetchRoute(item.to)}
+                    onClick={(e) => handleLinkClick(e, item)}
+                    className={`relative inline-flex items-center rounded-full px-3 py-1.5 title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active
+                        ? 'text-[#f8fafc]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="active-nav-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="nav-active-pill absolute inset-0 rounded-full"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Mobile / Tablet animated menu toggle */}
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
@@ -140,10 +232,10 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
               />
             </span>
           </button>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
-      {/* Full height blurred mobile drawer with staggered link entrance */}
+      {/* Full height blurred mobile drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -159,7 +251,7 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
           >
             <ul className="mx-auto flex w-full max-w-sm flex-col gap-2">
               {NAV_LINKS.map((item, idx) => {
-                const active = item.match.includes(location.pathname);
+                const active = isNavItemActive(item);
                 const delay = Math.min(idx * 0.055, 0.38);
                 return (
                   <motion.li
@@ -174,11 +266,11 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
                       aria-current={active ? 'page' : undefined}
                       onTouchStart={() => prefetchRoute(item.to)}
                       onMouseEnter={() => prefetchRoute(item.to)}
-                      onClick={() => setMenuOpen(false)}
-                      className={`flex min-h-[48px] items-center justify-between rounded-xl border px-4 py-3 heading-5 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      onClick={(e) => handleLinkClick(e, item)}
+                      className={`flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 heading-5 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         active
-                          ? 'border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)]'
-                          : 'border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
+                          ? 'nav-active-pill text-[#f8fafc]'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       <span>{item.label}</span>

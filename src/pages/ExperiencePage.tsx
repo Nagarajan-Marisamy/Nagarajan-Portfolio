@@ -1,14 +1,10 @@
 import { ExperienceSection } from '../components/ExperienceSection';
 import { LeadershipSection } from '../components/LeadershipSection';
 
-interface ExperiencePageProps {
-  isDark: boolean;
-}
-
-export function ExperiencePage({ isDark }: ExperiencePageProps) {
+export function ExperiencePage() {
   return (
     <>
-      <ExperienceSection isDark={isDark} />
+      <ExperienceSection />
       <LeadershipSection />
     </>
   );

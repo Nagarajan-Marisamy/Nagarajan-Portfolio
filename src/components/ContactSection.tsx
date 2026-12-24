@@ -108,7 +108,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                 <div className="space-y-3">
                   <HeadingTag
                     id="contact-heading"
-                    className="heading-3 max-w-[520px] text-[var(--text-primary)]"
+                    className="heading-3 section-gradient-text max-w-[520px]"
                   >
                     Connect for placements and internships
                   </HeadingTag>
@@ -155,7 +155,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <LinkedinLogo className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
+                      <LinkedinLogo className="h-5 w-5 text-[#60a5fa] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="title-4 text-[var(--text-primary)]">LinkedIn</p>
                         <p className="caption-5 truncate font-mono text-[var(--text-muted)]">
@@ -173,7 +173,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <GithubLogo className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
+                      <GithubLogo className="h-5 w-5 text-[#c084fc] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="title-4 text-[var(--text-primary)]">GitHub</p>
                         <p className="caption-5 truncate font-mono text-[var(--text-muted)]">
@@ -191,7 +191,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <Globe className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
+                      <Globe className="h-5 w-5 text-[#34d399] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="title-4 text-[var(--text-primary)]">
                           Nexavanta Tech Solutions

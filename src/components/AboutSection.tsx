@@ -2,6 +2,13 @@ import { GraduationCap } from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
+const FACT_COLORS = [
+  'text-[#67e8f9] border-[#22d3ee]/25',
+  'text-[#d8b4fe] border-[#a855f7]/25',
+  'text-[#6ee7b7] border-[#34d399]/25',
+  'text-[#fda4af] border-[#f43f5e]/25',
+];
+
 interface AboutSectionProps {
   asSection?: boolean;
 }
@@ -19,15 +26,14 @@ export function AboutSection({ asSection = false }: AboutSectionProps) {
         <Reveal>
           <HeadingTag
             id="about-heading"
-            className="heading-3 max-w-[680px] text-[var(--text-primary)]"
+            className="heading-3 section-gradient-text max-w-[680px]"
           >
             {portfolio.about.heading}
           </HeadingTag>
         </Reveal>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Story & Quick Facts */}
-          <Reveal className="lg:col-span-6 space-y-6" delay={0.05}>
+          <Reveal className="min-w-0 lg:col-span-6 space-y-6" delay={0.05}>
             <div className="space-y-4">
               {portfolio.about.paragraphs.map((text, idx) => (
                 <p key={idx} className="body-3 text-[var(--text-secondary)]">
@@ -37,15 +43,15 @@ export function AboutSection({ asSection = false }: AboutSectionProps) {
             </div>
 
             <dl className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-              {portfolio.about.quickFacts.map((fact) => (
+              {portfolio.about.quickFacts.map((fact, idx) => (
                 <div
                   key={fact.label}
-                  className="surface-card rounded-xl px-4 py-3"
+                  className={`surface-card rounded-2xl px-4 py-3.5 ${FACT_COLORS[idx % FACT_COLORS.length]}`}
                 >
                   <dt className="caption-4 font-mono text-[var(--text-muted)]">
                     {fact.label}
                   </dt>
-                  <dd className="title-4 mt-1 text-[var(--text-primary)]">
+                  <dd className="title-4 mt-1">
                     {fact.value}
                   </dd>
                 </div>
@@ -53,23 +59,22 @@ export function AboutSection({ asSection = false }: AboutSectionProps) {
             </dl>
           </Reveal>
 
-          {/* Education cards — flat architectural layout without single-side borders */}
-          <Reveal className="lg:col-span-6" delay={0.1}>
+          <Reveal className="min-w-0 lg:col-span-6" delay={0.1}>
             <div className="title-3 mb-4 flex items-center gap-2 text-[var(--text-primary)]">
-              <GraduationCap className="h-5 w-5 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+              <GraduationCap className="h-5 w-5 text-[#c084fc]" weight="regular" aria-hidden="true" />
               <span>Education timeline</span>
             </div>
 
             <ol className="space-y-4">
-              {portfolio.education.map((edu) => (
+              {portfolio.education.map((edu, idx) => (
                 <li key={edu.degree}>
-                  <article className="surface-card rounded-2xl p-6">
+                  <article className={`surface-card rounded-2xl p-6 ${idx === 0 ? 'hover:border-[#22d3ee]/45' : 'hover:border-[#a855f7]/45'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="caption-4 font-mono text-[var(--accent-strong)]">
+                      <span className={`caption-4 font-mono ${idx === 0 ? 'text-[#67e8f9]' : 'text-[#d8b4fe]'}`}>
                         {edu.period}
                       </span>
                       {edu.highlight && (
-                        <span className="caption-4 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1 font-mono text-[var(--highlight-green)]">
+                        <span className="caption-4 rounded-full border border-[#34d399]/35 bg-[#34d399]/12 px-3 py-1 font-mono text-[#6ee7b7]">
                           {edu.highlight}
                         </span>
                       )}

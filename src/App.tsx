@@ -9,7 +9,6 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
-import { useTheme } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
 import { portfolio } from './data/portfolio';
 import { getRouteTitle, routeLoaders } from './routes';
@@ -39,7 +38,6 @@ function RouteLoader() {
 }
 
 export default function App() {
-  const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
 
   useEffect(() => {
@@ -61,7 +59,7 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+        <Navbar />
 
         <main id="main-content" className="relative z-10 flex-1">
           <AnimatePresence mode="wait" initial={false}>
@@ -74,12 +72,12 @@ export default function App() {
             >
               <Suspense fallback={<RouteLoader />}>
                 <Routes location={location}>
-                  <Route path="/" element={<HomePage isDark={isDark} />} />
+                  <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutSection />} />
                   <Route path="/skills" element={<SkillsSection />} />
                   <Route path="/projects" element={<ProjectsSection />} />
-                  <Route path="/experience" element={<ExperiencePage isDark={isDark} />} />
-                  <Route path="/leadership" element={<ExperiencePage isDark={isDark} />} />
+                  <Route path="/experience" element={<ExperiencePage />} />
+                  <Route path="/leadership" element={<ExperiencePage />} />
                   <Route path="/certifications" element={<CertificationsSection />} />
                   <Route path="/certificates" element={<CertificatesPage />} />
                   <Route path="/contact" element={<ContactSection />} />
@@ -91,7 +89,7 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        <Footer isDark={isDark} />
+        <Footer />
       </div>
     </MotionConfig>
   );

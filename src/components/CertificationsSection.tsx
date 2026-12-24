@@ -35,7 +35,7 @@ export function CertificationsSection({ asSection = false }: CertificationsSecti
             <div>
               <HeadingTag
                 id="certifications-heading"
-                className="heading-3 text-[var(--text-primary)]"
+                className="heading-3 section-gradient-text"
               >
                 Verified credentials
               </HeadingTag>

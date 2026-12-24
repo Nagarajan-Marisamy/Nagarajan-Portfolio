@@ -13,6 +13,13 @@ import { Lightbox, type LightboxImage } from './Lightbox';
 import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
 
+const PROJECT_ACCENTS = [
+  { text: 'text-[#67e8f9]', dot: 'bg-[#22d3ee]', border: 'hover:border-[#22d3ee]/50', badge: 'border-[#22d3ee]/35 text-[#67e8f9]' },
+  { text: 'text-[#d8b4fe]', dot: 'bg-[#a855f7]', border: 'hover:border-[#a855f7]/50', badge: 'border-[#a855f7]/35 text-[#d8b4fe]' },
+  { text: 'text-[#fda4af]', dot: 'bg-[#f43f5e]', border: 'hover:border-[#f43f5e]/50', badge: 'border-[#f43f5e]/35 text-[#fda4af]' },
+  { text: 'text-[#fde047]', dot: 'bg-[#fbbf24]', border: 'hover:border-[#fbbf24]/50', badge: 'border-[#fbbf24]/35 text-[#fde047]' },
+];
+
 function ProjectCard({
   project,
   index,
@@ -25,6 +32,7 @@ function ProjectCard({
   const [activeShot, setActiveShot] = useState(0);
   const [copiedCmd, setCopiedCmd] = useState(false);
   const currentShot = project.screenshots[activeShot];
+  const accent = PROJECT_ACCENTS[index % PROJECT_ACCENTS.length];
 
   const handleCopySnippet = async () => {
     try {
@@ -49,14 +57,13 @@ function ProjectCard({
     <Reveal delay={index * 0.05}>
       <TiltCard
         maxTilt={3.5}
-        className="surface-card rounded-2xl p-6 sm:p-8 hover:border-[var(--border-strong)]"
+        className={`surface-card rounded-2xl p-6 sm:p-8 ${accent.border}`}
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left column: Problem, Solution, Highlights, Stack */}
           <div className="min-w-0 lg:col-span-7 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="caption-4 font-mono text-[var(--accent-strong)]">
+                <span className={`caption-4 font-mono ${accent.text}`}>
                   0{index + 1} &nbsp; {project.period}
                 </span>
                 {project.githubUrl && (
@@ -66,7 +73,7 @@ function ProjectCard({
                     rel="noopener noreferrer"
                     className="link-underline button-xsm inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
-                    <GithubLogo className="h-4 w-4" weight="regular" aria-hidden="true" />
+                    <GithubLogo className={`h-4 w-4 ${accent.text}`} weight="regular" aria-hidden="true" />
                     <span>{project.githubLabel ?? 'View repository'}</span>
                     <ArrowSquareOut className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                   </a>
@@ -110,7 +117,7 @@ function ProjectCard({
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                      className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                     />
                     <span>{item}</span>
                   </li>
@@ -123,16 +130,16 @@ function ProjectCard({
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="caption-4 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-[var(--text-primary)]"
+                    className={`caption-4 rounded-full border bg-[var(--bg-surface-elevated)] px-3 py-1 font-mono ${accent.badge}`}
                   >
                     {tech}
                   </li>
                 ))}
               </ul>
 
-              <p className="caption-2 flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-4 py-3 text-[var(--text-secondary)]">
+              <p className="caption-2 flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-4 py-3 text-[var(--text-secondary)]">
                 <Lightbulb
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+                  className={`mt-0.5 h-4 w-4 shrink-0 ${accent.text}`}
                   weight="regular"
                   aria-hidden="true"
                 />
@@ -144,7 +151,6 @@ function ProjectCard({
             </div>
           </div>
 
-          {/* Right column: Screenshot gallery + copyable command */}
           <div className="min-w-0 lg:col-span-5 flex flex-col gap-3">
             {currentShot ? (
               <>
@@ -165,7 +171,7 @@ function ProjectCard({
                       className="h-full w-full rounded-lg object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                     />
                   </div>
-                  <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0a0f1c]/80 px-2.5 py-1 text-[#f8fafc] backdrop-blur-md">
+                  <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#060714]/85 px-2.5 py-1 text-[#f8fafc] backdrop-blur-md">
                     <MagnifyingGlassPlus className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                     Zoom
                   </span>
@@ -188,9 +194,9 @@ function ProjectCard({
                           role="tab"
                           aria-selected={i === activeShot}
                           onClick={() => setActiveShot(i)}
-                          className={`btn-press button-xsm rounded-md px-2.5 py-1 font-mono border cursor-pointer ${
+                          className={`btn-press button-xsm rounded-full px-2.5 py-1 font-mono border cursor-pointer ${
                             i === activeShot
-                              ? 'border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] text-[var(--accent-strong)]'
+                              ? `bg-[var(--bg-surface-elevated)] ${accent.badge}`
                               : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                           }`}
                         >
@@ -202,29 +208,29 @@ function ProjectCard({
                 </div>
               </>
             ) : (
-              <div className="flex aspect-[16/10] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[#000000] p-6 font-mono caption-4 text-[#c4c4c4]">
-                <div className="mb-3 flex items-center gap-2 text-[#999999]">
-                  <TerminalWindow className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+              <div className="flex aspect-[16/10] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[#060714] p-6 font-mono caption-4 text-[#d4daf0]">
+                <div className="mb-3 flex items-center gap-2 text-[#9aa6cc]">
+                  <TerminalWindow className={`h-4 w-4 ${accent.text}`} weight="regular" aria-hidden="true" />
                   <span>{project.id}</span>
                 </div>
-                <code className="break-words text-[var(--accent-strong)]">{project.codeSnippet}</code>
+                <code className={`break-words ${accent.text}`}>{project.codeSnippet}</code>
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#05070b]/90 px-3 py-2.5 font-mono caption-5 text-[#cbd5e1]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#060714]/90 px-3 py-2.5 font-mono caption-5 text-[#d4daf0]">
               <div className="cmd-scroll min-w-0 overflow-x-auto whitespace-nowrap">
-                <span className="text-[var(--accent)] select-none">$ </span>
+                <span className={`${accent.text} select-none`}>$ </span>
                 <span>{project.codeSnippet}</span>
               </div>
               <button
                 type="button"
                 onClick={handleCopySnippet}
                 aria-label={copiedCmd ? 'Command copied' : `Copy ${project.title} command`}
-                className="btn-press button-xsm inline-flex shrink-0 items-center gap-1 rounded-md border border-[#272727] bg-[#181818] px-2 py-1 text-[#f5f5f5] hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)] cursor-pointer"
+                className="btn-press button-xsm inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[#f8fafc] hover:border-[#22d3ee]/60 hover:text-[#67e8f9] cursor-pointer"
               >
                 {copiedCmd ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[var(--highlight-green)]" weight="regular" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[#4ade80]" weight="regular" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -260,7 +266,7 @@ export function ProjectsSection({ asSection = false }: ProjectsSectionProps) {
         <Reveal>
           <HeadingTag
             id="projects-heading"
-            className="heading-3 text-[var(--text-primary)]"
+            className="heading-3 section-gradient-text"
           >
             Selected engineering work
           </HeadingTag>

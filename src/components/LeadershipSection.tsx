@@ -3,6 +3,10 @@ import { portfolio } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
 const ICONS = [Users, Wallet];
+const LEAD_ACCENTS = [
+  { icon: 'bg-[#f43f5e]/15 border-[#f43f5e]/40 text-[#fda4af]', dot: 'bg-[#f43f5e]', period: 'text-[#fda4af]', hover: 'hover:border-[#f43f5e]/45' },
+  { icon: 'bg-[#fbbf24]/15 border-[#fbbf24]/40 text-[#fde047]', dot: 'bg-[#fbbf24]', period: 'text-[#fde047]', hover: 'hover:border-[#fbbf24]/45' },
+];
 
 export function LeadershipSection() {
   return (
@@ -15,7 +19,7 @@ export function LeadershipSection() {
         <Reveal>
           <h2
             id="leadership-heading"
-            className="heading-4 text-[var(--text-primary)]"
+            className="heading-4 section-gradient-text"
           >
             Leadership and mentoring
           </h2>
@@ -27,12 +31,13 @@ export function LeadershipSection() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {portfolio.leadership.map((item, idx) => {
             const Icon = ICONS[idx % ICONS.length];
+            const accent = LEAD_ACCENTS[idx % LEAD_ACCENTS.length];
             return (
               <Reveal key={item.role} delay={idx * 0.06}>
-                <article className="surface-card h-full rounded-2xl p-6 sm:p-8 hover:border-[var(--border-strong)]">
+                <article className={`surface-card h-full rounded-2xl p-6 sm:p-8 ${accent.hover}`}>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--accent)]">
+                      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${accent.icon}`}>
                         <Icon className="h-5 w-5" weight="regular" aria-hidden="true" />
                       </span>
                       <div>
@@ -42,7 +47,7 @@ export function LeadershipSection() {
                         <p className="caption-5 text-[var(--text-muted)]">{item.organization}</p>
                       </div>
                     </div>
-                    <span className="caption-4 font-mono text-[var(--accent-strong)] shrink-0">
+                    <span className={`caption-4 font-mono shrink-0 ${accent.period}`}>
                       {item.period}
                     </span>
                   </div>
@@ -59,7 +64,7 @@ export function LeadershipSection() {
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                         />
                         <span>{h}</span>
                       </li>

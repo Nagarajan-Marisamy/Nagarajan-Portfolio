@@ -20,11 +20,13 @@ import { TypingLine } from './TypingLine';
 
 const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
-interface HeroSectionProps {
-  isDark: boolean;
-}
+const PROOF_ACCENTS = [
+  'text-[#67e8f9] border-[#22d3ee]/30',
+  'text-[#d8b4fe] border-[#a855f7]/30',
+  'text-[#fde047] border-[#fbbf24]/30',
+];
 
-export function HeroSection({ isDark }: HeroSectionProps) {
+export function HeroSection() {
   const { canUse3D } = useDeviceCapability();
   const prefersReduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,7 +34,6 @@ export function HeroSection({ isDark }: HeroSectionProps) {
   const [inView, setInView] = useState(true);
   const [mount3D, setMount3D] = useState(false);
 
-  // Smooth scroll linked spatial depth parallax (GPU transform only)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -78,19 +79,20 @@ export function HeroSection({ isDark }: HeroSectionProps) {
 
   return (
     <section
+      id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative flex min-h-screen items-center pt-28 pb-16 sm:pt-32 sm:pb-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Clean Apple style hierarchy */}
+          {/* Left: Iridescent aurora typography & CTAs */}
           <div className="min-w-0 lg:col-span-7 space-y-6">
             <div className="space-y-4">
               <div className="surface-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 caption-4 text-[var(--text-secondary)]">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--highlight-green)] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--highlight-green)]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
                 </span>
                 <span>{portfolio.meta.availabilityLabel}</span>
               </div>
@@ -131,24 +133,24 @@ export function HeroSection({ isDark }: HeroSectionProps) {
               <a
                 href={portfolio.meta.resumePdfUrl}
                 download="Nagarajan-M-Resume.pdf"
-                className="surface-card btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2.5 text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                className="surface-card btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2.5 text-[var(--text-primary)] hover:border-[#c084fc]/60"
               >
-                <DownloadSimple className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <DownloadSimple className="h-4 w-4 text-[#c084fc]" weight="regular" aria-hidden="true" />
                 <span>Download resume</span>
               </a>
             </div>
 
-            {/* Layered frosted glass proof strip */}
+            {/* Multicolor frosted glass proof strip */}
             <dl
               aria-label="Key highlights"
               className="grid max-w-xl grid-cols-1 gap-3 pt-4 sm:grid-cols-3"
             >
-              {portfolio.heroProof.map((item) => (
+              {portfolio.heroProof.map((item, idx) => (
                 <div
                   key={item.value}
-                  className="surface-card rounded-2xl px-4 py-3.5"
+                  className={`surface-card rounded-2xl px-4 py-3.5 ${PROOF_ACCENTS[idx % PROOF_ACCENTS.length]}`}
                 >
-                  <dt className="title-4 font-mono text-[var(--text-primary)]">
+                  <dt className="title-4 font-mono">
                     {item.value}
                   </dt>
                   <dd className="caption-5 mt-1 text-[var(--text-muted)]">
@@ -160,14 +162,14 @@ export function HeroSection({ isDark }: HeroSectionProps) {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 caption-2 text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#fb7185]" weight="regular" aria-hidden="true" />
                 {portfolio.meta.location}
               </span>
               <a
                 href={`mailto:${portfolio.contact.email}`}
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <EnvelopeSimple className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <EnvelopeSimple className="h-4 w-4 text-[#fbbf24]" weight="regular" aria-hidden="true" />
                 Email
               </a>
               <a
@@ -176,7 +178,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <LinkedinLogo className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <LinkedinLogo className="h-4 w-4 text-[#60a5fa]" weight="regular" aria-hidden="true" />
                 LinkedIn
               </a>
               <a
@@ -185,13 +187,13 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <GithubLogo className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <GithubLogo className="h-4 w-4 text-[#c084fc]" weight="regular" aria-hidden="true" />
                 GitHub
               </a>
             </div>
           </div>
 
-          {/* Right: True layered 3D Spatial Glass stage with scroll parallax */}
+          {/* Right: True layered 3D Aurora Gyroscope Shield framing portrait */}
           <motion.div
             ref={stageRef}
             className="min-w-0 lg:col-span-5"
@@ -203,24 +205,23 @@ export function HeroSection({ isDark }: HeroSectionProps) {
             >
               <div className="pointer-events-none absolute inset-2 overflow-hidden rounded-2xl">
                 {canUse3D && mount3D ? (
-                  <HeroSceneBoundary fallback={<HeroPoster isDark={isDark} />}>
-                    <Suspense fallback={<HeroPoster isDark={isDark} />}>
-                      <HeroScene3D isDark={isDark} active={inView} />
+                  <HeroSceneBoundary fallback={<HeroPoster />}>
+                    <Suspense fallback={<HeroPoster />}>
+                      <HeroScene3D active={inView} />
                     </Suspense>
                   </HeroSceneBoundary>
                 ) : (
-                  <HeroPoster isDark={isDark} />
+                  <HeroPoster />
                 )}
               </div>
 
-              {/* Floating frosted credential chip popped forward in 3D space */}
-              <div className="surface-elevated depth-layer-3 absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md">
-                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" weight="regular" aria-hidden="true" />
-                <span className="caption-4 font-mono text-[var(--text-primary)]">ISO/IEC 27701</span>
+              <div className="surface-elevated depth-layer-3 absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md border-[#a855f7]/40">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#c084fc]" weight="regular" aria-hidden="true" />
+                <span className="caption-4 font-mono text-[#f8fafc]">ISO/IEC 27701</span>
               </div>
 
               <div className="relative z-10 flex flex-col items-center depth-stage">
-                <div className="depth-layer-2 h-48 w-48 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
+                <div className="depth-layer-2 h-48 w-48 overflow-hidden rounded-2xl border border-[#22d3ee]/50 bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
                   <img
                     src={portfolio.meta.photo.src}
                     alt={portfolio.meta.photo.alt}
@@ -232,11 +233,11 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="surface-elevated depth-layer-3 mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md">
+                <div className="surface-elevated depth-layer-3 mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md border-[#22d3ee]/35">
                   <p className="title-5 text-[var(--text-primary)]">
                     B.Tech IT, KPRIET
                   </p>
-                  <p className="caption-4 mt-0.5 font-mono text-[var(--accent-strong)]">
+                  <p className="caption-4 mt-0.5 font-mono text-[#67e8f9]">
                     Cofounder, Nexavanta
                   </p>
                 </div>

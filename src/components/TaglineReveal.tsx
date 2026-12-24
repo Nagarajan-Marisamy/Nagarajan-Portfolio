@@ -73,15 +73,17 @@ export function TaglineReveal({ text }: TaglineRevealProps) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[680px]">
-          <p className="heading-2 text-[var(--text-primary)]" style={{ textWrap: 'balance' }}>
+          <p className="heading-2" style={{ textWrap: 'balance' }}>
             {words.map((word, index) => {
               const wordStart = index / Math.max(words.length, 1);
               const lit = reduced || progress >= wordStart;
+              const palette = ['#f8fafc', '#67e8f9', '#d8b4fe', '#fda4af', '#6ee7b7'];
+              const color = palette[index % palette.length];
               return (
                 <span
                   key={`${word}-${index}`}
                   className="inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{ opacity: lit ? 1 : 0.26 }}
+                  style={{ opacity: lit ? 1 : 0.24, color: lit ? color : '#9aa6cc' }}
                 >
                   {word}
                   {index < words.length - 1 ? '\u00A0' : ''}

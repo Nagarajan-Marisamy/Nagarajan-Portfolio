@@ -8,19 +8,15 @@ import { LeadershipSection } from '../components/LeadershipSection';
 import { CertificationsSection } from '../components/CertificationsSection';
 import { ContactSection } from '../components/ContactSection';
 
-interface HomePageProps {
-  isDark: boolean;
-}
-
-export function HomePage({ isDark }: HomePageProps) {
+export function HomePage() {
   return (
     <>
-      <HeroSection isDark={isDark} />
+      <HeroSection />
       <TaglineReveal text="Hardware discipline meets modern security engineering across Python tools, Java concurrency, and cloud infrastructure." />
       <ProjectsSection asSection />
       <AboutSection asSection />
       <SkillsSection asSection />
-      <ExperienceSection isDark={isDark} asSection />
+      <ExperienceSection asSection />
       <LeadershipSection />
       <CertificationsSection asSection />
       <ContactSection asSection />

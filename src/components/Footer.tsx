@@ -2,11 +2,7 @@ import { Link } from 'react-router-dom';
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 
-interface FooterProps {
-  isDark: boolean;
-}
-
-export function Footer({ isDark }: FooterProps) {
+export function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -30,7 +26,7 @@ export function Footer({ isDark }: FooterProps) {
                   aria-label="Visit Nexavanta Tech Solutions"
                 >
                   <img
-                    src={isDark ? '/brand/nexavanta-logo-light.svg' : '/brand/nexavanta-logo.svg'}
+                    src="/brand/nexavanta-logo-light.svg"
                     alt="Nexavanta Tech Solutions"
                     width={140}
                     height={30}
@@ -61,7 +57,7 @@ export function Footer({ isDark }: FooterProps) {
                 <a
                   href={`mailto:${portfolio.contact.email}`}
                   aria-label="Email Nagarajan M"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 text-[#fde047] hover:border-[#fbbf24]/60"
                 >
                   <EnvelopeSimple className="h-4 w-4" weight="regular" />
                 </a>
@@ -70,7 +66,7 @@ export function Footer({ isDark }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#60a5fa]/30 bg-[#60a5fa]/10 text-[#93c5fd] hover:border-[#60a5fa]/60"
                 >
                   <LinkedinLogo className="h-4 w-4" weight="regular" />
                 </a>
@@ -79,7 +75,7 @@ export function Footer({ isDark }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#a855f7]/30 bg-[#a855f7]/10 text-[#d8b4fe] hover:border-[#a855f7]/60"
                 >
                   <GithubLogo className="h-4 w-4" weight="regular" />
                 </a>
@@ -87,14 +83,11 @@ export function Footer({ isDark }: FooterProps) {
             </div>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="my-6 h-px w-full bg-[var(--border-subtle)]"
-          />
+          <div aria-hidden="true" className="aurora-bar my-6 h-px w-full opacity-35" />
 
           <div className="flex flex-col gap-2 caption-5 text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} {portfolio.meta.name}. Built with React, TypeScript, Tailwind CSS, and Three.js.</p>
-            <p className="font-mono">Cybersecurity / Python / Cloud</p>
+            <p className="font-mono text-[#67e8f9]">Cybersecurity / Python / Cloud</p>
           </div>
         </div>
       </div>
