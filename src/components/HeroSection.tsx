@@ -72,10 +72,10 @@ export function HeroSection({ isDark }: HeroSectionProps) {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Single clear value proposition & primary action */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="min-w-0 lg:col-span-7 space-y-6">
             <div className="space-y-4">
               <h1 className="heading-1 hero-gradient-text max-w-[680px]">
-                Building secure software
+                Securing software
                 <br />
                 from silicon to cloud
               </h1>
@@ -171,7 +171,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
           </div>
 
           {/* Right: 3D architectural centerpiece framing LCP portrait (nested radii: 24px - 16px = 8px) */}
-          <div ref={stageRef} className="lg:col-span-5">
+          <div ref={stageRef} className="min-w-0 lg:col-span-5">
             <div className="surface-card relative mx-auto flex aspect-[4/4.2] w-full max-w-[440px] items-center justify-center rounded-3xl p-4">
               <div className="pointer-events-none absolute inset-4 overflow-hidden rounded-lg">
                 {canUse3D && mount3D ? (

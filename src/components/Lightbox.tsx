@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
 
 export interface LightboxImage {
@@ -28,8 +29,13 @@ export function Lightbox({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const hasGallery = Boolean(items && items.length > 1 && onNavigate);
-  const activeImage = hasGallery && items ? items[currentIndex] ?? image : image;
+  const isOpen = image !== null;
+  const hasGallery = Boolean(isOpen && items && items.length > 1 && onNavigate);
+  const activeImage = isOpen
+    ? hasGallery && items
+      ? items[currentIndex] ?? image
+      : image
+    : null;
 
   const goPrev = () => {
     if (!hasGallery || !items || !onNavigate) return;
@@ -42,7 +48,7 @@ export function Lightbox({
   };
 
   useEffect(() => {
-    if (!activeImage) return;
+    if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
@@ -62,9 +68,9 @@ export function Lightbox({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeImage, currentIndex, hasGallery, items, onClose, onNavigate]);
+  }, [isOpen, currentIndex, hasGallery, items, onClose, onNavigate]);
 
-  if (!activeImage) return null;
+  if (!activeImage || typeof document === 'undefined') return null;
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -82,12 +88,12 @@ export function Lightbox({
     }
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={activeImage.title}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-[#000000]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#000000]/85 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -157,6 +163,7 @@ export function Lightbox({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

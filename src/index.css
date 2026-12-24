@@ -74,6 +74,7 @@
     color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -107,7 +108,7 @@
 /* ============================================================================
    Named text styles (Tailwind scale steps only, no italics, max weight bold)
    ============================================================================ */
-.heading-1 { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+.heading-1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; }
 @media (min-width: 640px) {
   .heading-1 { font-size: 3.75rem; line-height: 1; }
 }

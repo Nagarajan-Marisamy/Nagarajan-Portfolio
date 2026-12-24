@@ -104,7 +104,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
           <div className="surface-card rounded-3xl p-6 sm:p-10 lg:p-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               {/* Left: Direct channels */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="min-w-0 lg:col-span-6 space-y-6">
                 <div className="space-y-3">
                   <HeadingTag
                     id="contact-heading"
@@ -210,7 +210,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6 space-y-4"
+                className="min-w-0 lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6 space-y-4"
                 aria-label="Send a message"
               >
                 <div>

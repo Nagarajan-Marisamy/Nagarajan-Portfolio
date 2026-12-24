@@ -53,7 +53,7 @@ function ProjectCard({
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left column: Problem, Solution, Highlights, Stack */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+          <div className="min-w-0 lg:col-span-7 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="caption-4 font-mono text-[var(--accent-strong)]">
@@ -145,7 +145,7 @@ function ProjectCard({
           </div>
 
           {/* Right column: Screenshot gallery + copyable command */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="min-w-0 lg:col-span-5 flex flex-col gap-3">
             {currentShot ? (
               <>
                 <button
