@@ -3,8 +3,8 @@ import { portfolio } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
 const EXP_ACCENTS = [
-  { icon: 'bg-[#a855f7]/15 border-[#a855f7]/40 text-[#d8b4fe]', dot: 'bg-[#a855f7]', badge: 'border-[#a855f7]/40 text-[#d8b4fe]', hover: 'hover:border-[#a855f7]/50' },
-  { icon: 'bg-[#60a5fa]/15 border-[#60a5fa]/40 text-[#93c5fd]', dot: 'bg-[#60a5fa]', badge: 'border-[#60a5fa]/40 text-[#93c5fd]', hover: 'hover:border-[#60a5fa]/50' },
+  { icon: 'bg-[#7c3aed]/12 border-[#7c3aed]/35 text-[#6d28d9]', dot: 'bg-[#7c3aed]', badge: 'border-[#7c3aed]/35 text-[#6d28d9]', hover: 'hover:border-[#7c3aed]/45' },
+  { icon: 'bg-[#2563eb]/12 border-[#2563eb]/35 text-[#1d4ed8]', dot: 'bg-[#2563eb]', badge: 'border-[#2563eb]/35 text-[#1d4ed8]', hover: 'hover:border-[#2563eb]/45' },
 ];
 
 interface ExperienceSectionProps {
@@ -65,7 +65,7 @@ export function ExperienceSection({ asSection = false }: ExperienceSectionProps)
 
                         {exp.logo && (
                           <img
-                            src={exp.logo.dark}
+                            src={exp.logo.light}
                             alt={exp.logo.alt}
                             width={140}
                             height={32}
@@ -76,9 +76,9 @@ export function ExperienceSection({ asSection = false }: ExperienceSectionProps)
                       </div>
 
                       <div className="mt-4 flex flex-wrap items-center gap-4 caption-4 text-[var(--text-muted)]">
-                        <span className="font-mono text-[#67e8f9]">{exp.period}</span>
+                        <span className="font-mono text-[#0e7490]">{exp.period}</span>
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5 text-[#fb7185]" weight="regular" aria-hidden="true" />
+                          <MapPin className="h-3.5 w-3.5 text-[#e11d48]" weight="regular" aria-hidden="true" />
                           {exp.location}
                         </span>
                       </div>
@@ -105,7 +105,7 @@ export function ExperienceSection({ asSection = false }: ExperienceSectionProps)
                           href={exp.website}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-underline button-xsm inline-flex items-center gap-1.5 font-mono text-[#67e8f9]"
+                          className="link-underline button-xsm inline-flex items-center gap-1.5 font-mono text-[#0e7490]"
                         >
                           nexavanta.me
                           <ArrowSquareOut className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />

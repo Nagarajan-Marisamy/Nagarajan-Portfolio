@@ -3,10 +3,10 @@ import { portfolio } from '../data/portfolio';
 import { Reveal } from './Reveal';
 
 const FACT_COLORS = [
-  'text-[#67e8f9] border-[#22d3ee]/25',
-  'text-[#d8b4fe] border-[#a855f7]/25',
-  'text-[#6ee7b7] border-[#34d399]/25',
-  'text-[#fda4af] border-[#f43f5e]/25',
+  'text-[#0e7490] border-[#0891b2]/25',
+  'text-[#6d28d9] border-[#7c3aed]/25',
+  'text-[#047857] border-[#059669]/25',
+  'text-[#be123c] border-[#e11d48]/25',
 ];
 
 interface AboutSectionProps {
@@ -61,7 +61,7 @@ export function AboutSection({ asSection = false }: AboutSectionProps) {
 
           <Reveal className="min-w-0 lg:col-span-6" delay={0.1}>
             <div className="title-3 mb-4 flex items-center gap-2 text-[var(--text-primary)]">
-              <GraduationCap className="h-5 w-5 text-[#c084fc]" weight="regular" aria-hidden="true" />
+              <GraduationCap className="h-5 w-5 text-[#7c3aed]" weight="regular" aria-hidden="true" />
               <span>Education timeline</span>
             </div>
 
@@ -70,11 +70,11 @@ export function AboutSection({ asSection = false }: AboutSectionProps) {
                 <li key={edu.degree}>
                   <article className={`surface-card rounded-2xl p-6 ${idx === 0 ? 'hover:border-[#22d3ee]/45' : 'hover:border-[#a855f7]/45'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className={`caption-4 font-mono ${idx === 0 ? 'text-[#67e8f9]' : 'text-[#d8b4fe]'}`}>
+                      <span className={`caption-4 font-mono ${idx === 0 ? 'text-[#0e7490]' : 'text-[#6d28d9]'}`}>
                         {edu.period}
                       </span>
                       {edu.highlight && (
-                        <span className="caption-4 rounded-full border border-[#34d399]/35 bg-[#34d399]/12 px-3 py-1 font-mono text-[#6ee7b7]">
+                        <span className="caption-4 rounded-full border border-[#059669]/30 bg-[#10b981]/12 px-3 py-1 font-mono text-[#047857]">
                           {edu.highlight}
                         </span>
                       )}

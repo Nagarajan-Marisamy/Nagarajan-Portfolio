@@ -192,7 +192,7 @@ export function Navbar() {
                     onClick={(e) => handleLinkClick(e, item)}
                     className={`relative inline-flex items-center rounded-full px-3 py-1.5 title-4 whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
-                        ? 'text-[#f8fafc]'
+                        ? 'text-[#0f172a]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -269,7 +269,7 @@ export function Navbar() {
                       onClick={(e) => handleLinkClick(e, item)}
                       className={`flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 heading-5 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         active
-                          ? 'nav-active-pill text-[#f8fafc]'
+                          ? 'nav-active-pill text-[#0f172a]'
                           : 'text-[var(--text-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
                       }`}
                     >

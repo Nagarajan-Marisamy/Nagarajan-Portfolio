@@ -5,11 +5,11 @@ import { TiltCard } from './TiltCard';
 
 const ICONS = [TerminalWindow, Database, Wrench, Cpu, Stack];
 const SKILL_ACCENTS = [
-  { iconBg: 'bg-[#22d3ee]/15 border-[#22d3ee]/40 text-[#67e8f9]', chip: 'border-[#22d3ee]/25', hover: 'hover:border-[#22d3ee]/50' },
-  { iconBg: 'bg-[#34d399]/15 border-[#34d399]/40 text-[#6ee7b7]', chip: 'border-[#34d399]/25', hover: 'hover:border-[#34d399]/50' },
-  { iconBg: 'bg-[#a855f7]/15 border-[#a855f7]/40 text-[#d8b4fe]', chip: 'border-[#a855f7]/25', hover: 'hover:border-[#a855f7]/50' },
-  { iconBg: 'bg-[#fbbf24]/15 border-[#fbbf24]/40 text-[#fde047]', chip: 'border-[#fbbf24]/25', hover: 'hover:border-[#fbbf24]/50' },
-  { iconBg: 'bg-[#f43f5e]/15 border-[#f43f5e]/40 text-[#fda4af]', chip: 'border-[#f43f5e]/25', hover: 'hover:border-[#f43f5e]/50' },
+  { iconBg: 'bg-[#06b6d4]/12 border-[#0891b2]/35 text-[#0e7490]', chip: 'border-[#0891b2]/25', hover: 'hover:border-[#0891b2]/45' },
+  { iconBg: 'bg-[#10b981]/12 border-[#059669]/35 text-[#047857]', chip: 'border-[#059669]/25', hover: 'hover:border-[#059669]/45' },
+  { iconBg: 'bg-[#7c3aed]/12 border-[#7c3aed]/35 text-[#6d28d9]', chip: 'border-[#7c3aed]/25', hover: 'hover:border-[#7c3aed]/45' },
+  { iconBg: 'bg-[#f59e0b]/12 border-[#d97706]/35 text-[#b45309]', chip: 'border-[#d97706]/25', hover: 'hover:border-[#d97706]/45' },
+  { iconBg: 'bg-[#f43f5e]/12 border-[#e11d48]/35 text-[#be123c]', chip: 'border-[#e11d48]/25', hover: 'hover:border-[#e11d48]/45' },
 ];
 
 interface SkillsSectionProps {

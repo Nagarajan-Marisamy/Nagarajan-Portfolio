@@ -26,7 +26,7 @@ export function Footer() {
                   aria-label="Visit Nexavanta Tech Solutions"
                 >
                   <img
-                    src="/brand/nexavanta-logo-light.svg"
+                    src="/brand/nexavanta-logo.svg"
                     alt="Nexavanta Tech Solutions"
                     width={140}
                     height={30}
@@ -57,7 +57,7 @@ export function Footer() {
                 <a
                   href={`mailto:${portfolio.contact.email}`}
                   aria-label="Email Nagarajan M"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 text-[#fde047] hover:border-[#fbbf24]/60"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#d97706]/30 bg-[#f59e0b]/12 text-[#b45309] hover:border-[#d97706]/55"
                 >
                   <EnvelopeSimple className="h-4 w-4" weight="regular" />
                 </a>
@@ -66,7 +66,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#60a5fa]/30 bg-[#60a5fa]/10 text-[#93c5fd] hover:border-[#60a5fa]/60"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#2563eb]/30 bg-[#3b82f6]/12 text-[#1d4ed8] hover:border-[#2563eb]/55"
                 >
                   <LinkedinLogo className="h-4 w-4" weight="regular" />
                 </a>
@@ -75,7 +75,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#a855f7]/30 bg-[#a855f7]/10 text-[#d8b4fe] hover:border-[#a855f7]/60"
+                  className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#7c3aed]/30 bg-[#8b5cf6]/12 text-[#6d28d9] hover:border-[#7c3aed]/55"
                 >
                   <GithubLogo className="h-4 w-4" weight="regular" />
                 </a>
@@ -87,7 +87,7 @@ export function Footer() {
 
           <div className="flex flex-col gap-2 caption-5 text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} {portfolio.meta.name}. Built with React, TypeScript, Tailwind CSS, and Three.js.</p>
-            <p className="font-mono text-[#67e8f9]">Cybersecurity / Python / Cloud</p>
+            <p className="font-mono text-[#0e7490]">Cybersecurity / Python / Cloud</p>
           </div>
         </div>
       </div>

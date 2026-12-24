@@ -74,14 +74,14 @@ export function CertificatesPage() {
                 }}
                 className={`btn-press button-xsm inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 py-1.5 cursor-pointer ${
                   active
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[#000000]'
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[#ffffff]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{cat}</span>
                 <span
                   className={`font-mono ${
-                    active ? 'text-[#000000]/75' : 'text-[var(--text-muted)]'
+                    active ? 'text-white/80' : 'text-[var(--text-muted)]'
                   }`}
                 >
                   {countFor(cat)}

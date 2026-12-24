@@ -77,13 +77,13 @@ export function TaglineReveal({ text }: TaglineRevealProps) {
             {words.map((word, index) => {
               const wordStart = index / Math.max(words.length, 1);
               const lit = reduced || progress >= wordStart;
-              const palette = ['#f8fafc', '#67e8f9', '#d8b4fe', '#fda4af', '#6ee7b7'];
+              const palette = ['#0f172a', '#0284c7', '#7c3aed', '#e11d48', '#059669'];
               const color = palette[index % palette.length];
               return (
                 <span
                   key={`${word}-${index}`}
                   className="inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{ opacity: lit ? 1 : 0.24, color: lit ? color : '#9aa6cc' }}
+                  style={{ opacity: lit ? 1 : 0.24, color: lit ? color : '#64748b' }}
                 >
                   {word}
                   {index < words.length - 1 ? '\u00A0' : ''}

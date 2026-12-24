@@ -127,19 +127,19 @@ function AuroraGyroShield() {
         <group ref={outerRef} scale={1.06}>
           <mesh geometry={shieldGeo}>
             <meshPhongMaterial
-              color="#1e1b4b"
-              emissive="#4c1d95"
-              emissiveIntensity={0.28}
-              specular="#67e8f9"
-              shininess={130}
+              color="#e0e7ff"
+              emissive="#c4b5fd"
+              emissiveIntensity={0.22}
+              specular="#ffffff"
+              shininess={120}
               transparent
-              opacity={0.44}
+              opacity={0.45}
             />
           </mesh>
 
           <mesh geometry={shieldGeo} scale={1.03}>
             <meshBasicMaterial
-              color="#67e8f9"
+              color="#0891b2"
               wireframe
               transparent
               opacity={0.34}
@@ -149,13 +149,13 @@ function AuroraGyroShield() {
           <mesh ref={coreRef} scale={0.65}>
             <icosahedronGeometry args={[1, 0]} />
             <meshPhongMaterial
-              color="#a855f7"
-              emissive="#22d3ee"
-              emissiveIntensity={0.38}
+              color="#7c3aed"
+              emissive="#06b6d4"
+              emissiveIntensity={0.24}
               specular="#ffffff"
               shininess={150}
               transparent
-              opacity={0.6}
+              opacity={0.56}
             />
           </mesh>
 
@@ -163,11 +163,11 @@ function AuroraGyroShield() {
           <group ref={ringARef} rotation={[Math.PI * 0.42, 0.28, 0]}>
             <mesh>
               <torusGeometry args={[1.76, 0.024, 8, 72]} />
-              <meshPhongMaterial color="#22d3ee" emissive="#22d3ee" emissiveIntensity={0.48} specular="#ffffff" shininess={140} transparent opacity={0.9} />
+              <meshPhongMaterial color="#06b6d4" emissive="#0891b2" emissiveIntensity={0.28} specular="#ffffff" shininess={140} transparent opacity={0.86} />
             </mesh>
             <mesh position={[1.76, 0, 0]}>
               <sphereGeometry args={[0.08, 12, 12]} />
-              <meshBasicMaterial color="#ffffff" />
+              <meshBasicMaterial color="#0e7490" />
             </mesh>
           </group>
 
@@ -175,11 +175,11 @@ function AuroraGyroShield() {
           <group ref={ringBRef} rotation={[-Math.PI * 0.36, -0.34, 0.2]}>
             <mesh>
               <torusGeometry args={[2.04, 0.018, 8, 72]} />
-              <meshPhongMaterial color="#a855f7" emissive="#a855f7" emissiveIntensity={0.44} specular="#ffffff" shininess={130} transparent opacity={0.85} />
+              <meshPhongMaterial color="#7c3aed" emissive="#7c3aed" emissiveIntensity={0.26} specular="#ffffff" shininess={130} transparent opacity={0.82} />
             </mesh>
             <mesh position={[-2.04, 0, 0]}>
               <sphereGeometry args={[0.072, 12, 12]} />
-              <meshBasicMaterial color="#f5d0fe" />
+              <meshBasicMaterial color="#6d28d9" />
             </mesh>
           </group>
 
@@ -187,11 +187,11 @@ function AuroraGyroShield() {
           <group ref={ringCRef} rotation={[0.25, Math.PI * 0.48, -0.25]}>
             <mesh>
               <torusGeometry args={[2.28, 0.014, 8, 72]} />
-              <meshBasicMaterial color="#f43f5e" transparent opacity={0.68} />
+              <meshBasicMaterial color="#e11d48" transparent opacity={0.62} />
             </mesh>
             <mesh position={[0, 2.28, 0]}>
               <sphereGeometry args={[0.065, 12, 12]} />
-              <meshBasicMaterial color="#fecdd3" />
+              <meshBasicMaterial color="#be123c" />
             </mesh>
           </group>
 

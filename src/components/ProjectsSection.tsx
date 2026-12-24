@@ -14,10 +14,10 @@ import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
 
 const PROJECT_ACCENTS = [
-  { text: 'text-[#67e8f9]', dot: 'bg-[#22d3ee]', border: 'hover:border-[#22d3ee]/50', badge: 'border-[#22d3ee]/35 text-[#67e8f9]' },
-  { text: 'text-[#d8b4fe]', dot: 'bg-[#a855f7]', border: 'hover:border-[#a855f7]/50', badge: 'border-[#a855f7]/35 text-[#d8b4fe]' },
-  { text: 'text-[#fda4af]', dot: 'bg-[#f43f5e]', border: 'hover:border-[#f43f5e]/50', badge: 'border-[#f43f5e]/35 text-[#fda4af]' },
-  { text: 'text-[#fde047]', dot: 'bg-[#fbbf24]', border: 'hover:border-[#fbbf24]/50', badge: 'border-[#fbbf24]/35 text-[#fde047]' },
+  { text: 'text-[#0e7490]', dot: 'bg-[#0891b2]', border: 'hover:border-[#0891b2]/50', badge: 'border-[#0891b2]/30 text-[#0e7490]' },
+  { text: 'text-[#6d28d9]', dot: 'bg-[#7c3aed]', border: 'hover:border-[#7c3aed]/50', badge: 'border-[#7c3aed]/30 text-[#6d28d9]' },
+  { text: 'text-[#be123c]', dot: 'bg-[#e11d48]', border: 'hover:border-[#e11d48]/50', badge: 'border-[#e11d48]/30 text-[#be123c]' },
+  { text: 'text-[#b45309]', dot: 'bg-[#d97706]', border: 'hover:border-[#d97706]/50', badge: 'border-[#d97706]/30 text-[#b45309]' },
 ];
 
 function ProjectCard({
@@ -217,9 +217,9 @@ function ProjectCard({
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#060714]/90 px-3 py-2.5 font-mono caption-5 text-[#d4daf0]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#1e293b]/15 bg-[#0f172a] px-3 py-2.5 font-mono caption-5 text-[#e2e8f0]">
               <div className="cmd-scroll min-w-0 overflow-x-auto whitespace-nowrap">
-                <span className={`${accent.text} select-none`}>$ </span>
+                <span className="text-[#22d3ee] select-none">$ </span>
                 <span>{project.codeSnippet}</span>
               </div>
               <button

@@ -21,9 +21,9 @@ import { TypingLine } from './TypingLine';
 const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
 const PROOF_ACCENTS = [
-  'text-[#67e8f9] border-[#22d3ee]/30',
-  'text-[#d8b4fe] border-[#a855f7]/30',
-  'text-[#fde047] border-[#fbbf24]/30',
+  'text-[#0e7490] border-[#06b6d4]/30',
+  'text-[#6d28d9] border-[#7c3aed]/30',
+  'text-[#b45309] border-[#d97706]/30',
 ];
 
 export function HeroSection() {
@@ -91,8 +91,8 @@ export function HeroSection() {
             <div className="space-y-4">
               <div className="surface-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 caption-4 text-[var(--text-secondary)]">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
                 </span>
                 <span>{portfolio.meta.availabilityLabel}</span>
               </div>
@@ -133,9 +133,9 @@ export function HeroSection() {
               <a
                 href={portfolio.meta.resumePdfUrl}
                 download="Nagarajan-M-Resume.pdf"
-                className="surface-card btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2.5 text-[var(--text-primary)] hover:border-[#c084fc]/60"
+                className="surface-card btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2.5 text-[var(--text-primary)] hover:border-[#7c3aed]/45"
               >
-                <DownloadSimple className="h-4 w-4 text-[#c084fc]" weight="regular" aria-hidden="true" />
+                <DownloadSimple className="h-4 w-4 text-[#7c3aed]" weight="regular" aria-hidden="true" />
                 <span>Download resume</span>
               </a>
             </div>
@@ -162,14 +162,14 @@ export function HeroSection() {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 caption-2 text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#fb7185]" weight="regular" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#e11d48]" weight="regular" aria-hidden="true" />
                 {portfolio.meta.location}
               </span>
               <a
                 href={`mailto:${portfolio.contact.email}`}
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <EnvelopeSimple className="h-4 w-4 text-[#fbbf24]" weight="regular" aria-hidden="true" />
+                <EnvelopeSimple className="h-4 w-4 text-[#d97706]" weight="regular" aria-hidden="true" />
                 Email
               </a>
               <a
@@ -178,7 +178,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <LinkedinLogo className="h-4 w-4 text-[#60a5fa]" weight="regular" aria-hidden="true" />
+                <LinkedinLogo className="h-4 w-4 text-[#2563eb]" weight="regular" aria-hidden="true" />
                 LinkedIn
               </a>
               <a
@@ -187,7 +187,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <GithubLogo className="h-4 w-4 text-[#c084fc]" weight="regular" aria-hidden="true" />
+                <GithubLogo className="h-4 w-4 text-[#7c3aed]" weight="regular" aria-hidden="true" />
                 GitHub
               </a>
             </div>
@@ -215,13 +215,13 @@ export function HeroSection() {
                 )}
               </div>
 
-              <div className="surface-elevated depth-layer-3 absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md border-[#a855f7]/40">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#c084fc]" weight="regular" aria-hidden="true" />
-                <span className="caption-4 font-mono text-[#f8fafc]">ISO/IEC 27701</span>
+              <div className="surface-elevated depth-layer-3 absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md border-[#7c3aed]/30">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#7c3aed]" weight="regular" aria-hidden="true" />
+                <span className="caption-4 font-mono text-[#0f172a]">ISO/IEC 27701</span>
               </div>
 
               <div className="relative z-10 flex flex-col items-center depth-stage">
-                <div className="depth-layer-2 h-48 w-48 overflow-hidden rounded-2xl border border-[#22d3ee]/50 bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
+                <div className="depth-layer-2 h-48 w-48 overflow-hidden rounded-2xl border-2 border-[#0891b2]/50 bg-white shadow-xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
                   <img
                     src={portfolio.meta.photo.src}
                     alt={portfolio.meta.photo.alt}
@@ -233,11 +233,11 @@ export function HeroSection() {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="surface-elevated depth-layer-3 mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md border-[#22d3ee]/35">
+                <div className="surface-elevated depth-layer-3 mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md border-[#0891b2]/30">
                   <p className="title-5 text-[var(--text-primary)]">
                     B.Tech IT, KPRIET
                   </p>
-                  <p className="caption-4 mt-0.5 font-mono text-[#67e8f9]">
+                  <p className="caption-4 mt-0.5 font-mono text-[#0e7490]">
                     Cofounder, Nexavanta
                   </p>
                 </div>

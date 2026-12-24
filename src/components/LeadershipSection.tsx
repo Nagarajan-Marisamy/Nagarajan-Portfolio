@@ -4,8 +4,8 @@ import { Reveal } from './Reveal';
 
 const ICONS = [Users, Wallet];
 const LEAD_ACCENTS = [
-  { icon: 'bg-[#f43f5e]/15 border-[#f43f5e]/40 text-[#fda4af]', dot: 'bg-[#f43f5e]', period: 'text-[#fda4af]', hover: 'hover:border-[#f43f5e]/45' },
-  { icon: 'bg-[#fbbf24]/15 border-[#fbbf24]/40 text-[#fde047]', dot: 'bg-[#fbbf24]', period: 'text-[#fde047]', hover: 'hover:border-[#fbbf24]/45' },
+  { icon: 'bg-[#f43f5e]/12 border-[#e11d48]/35 text-[#be123c]', dot: 'bg-[#e11d48]', period: 'text-[#be123c]', hover: 'hover:border-[#e11d48]/45' },
+  { icon: 'bg-[#f59e0b]/12 border-[#d97706]/35 text-[#b45309]', dot: 'bg-[#d97706]', period: 'text-[#b45309]', hover: 'hover:border-[#d97706]/45' },
 ];
 
 export function LeadershipSection() {
