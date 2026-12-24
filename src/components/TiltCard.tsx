@@ -9,7 +9,7 @@ interface TiltCardProps {
 
 /**
  * Silky rAF throttled GPU 3D spatial tilt card with cursor specular glass sheen.
- * Updates DOM transform and sheen position directly with zero React re-renders.
+ * Preserves 3D depth (translateZ) for nested elevated layers without flattening.
  * Automatically disabled on touch devices and prefers-reduced-motion.
  */
 export function TiltCard({
@@ -89,16 +89,20 @@ export function TiltCard({
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`tilt-card relative overflow-hidden ${className}`}
+      className={`tilt-card relative ${className}`}
     >
       {children}
       {!isDisabled && (
         <div
-          ref={sheenRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          style={{ opacity: 0 }}
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <div
+            ref={sheenRef}
+            className="h-full w-full"
+            style={{ opacity: 0 }}
+          />
+        </div>
       )}
     </div>
   );

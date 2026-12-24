@@ -33,10 +33,10 @@ export function useDeviceCapability(): DeviceCapability {
     const compute = () => {
       const reduced = motionQuery.matches;
       const isTouch = window.matchMedia('(pointer: coarse)').matches;
-      const isMobile = window.innerWidth < 768;
+      const isMobile = window.innerWidth < 640;
       const cores = navigator.hardwareConcurrency ?? 4;
       const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-      const lowEnd = cores <= 4 || memory <= 4;
+      const lowEnd = cores < 2 || memory < 2;
       const webgl = !reduced && !isMobile && !lowEnd && detectWebGL();
       setState({
         canUse3D: webgl,

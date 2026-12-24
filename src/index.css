@@ -236,8 +236,117 @@
 
 .spatial-orb {
   will-change: transform;
-  animation: spatialBreathe 14s ease-in-out infinite alternate;
+  animation: spatialBreathe 12s ease-in-out infinite alternate;
 }
+
+/* ============================================================================
+   Animated CSS 3D Perspective Horizon Grid (pure GPU transform, 0% JS CPU)
+   ============================================================================ */
+.horizon-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 520px;
+  perspective-origin: 50% 48%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 48%, rgba(0, 0, 0, 0.65) 72%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(to bottom, transparent 48%, rgba(0, 0, 0, 0.65) 72%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+@keyframes gridForward {
+  0% { transform: rotateX(74deg) translate3d(0, 0, 0); }
+  100% { transform: rotateX(74deg) translate3d(0, 64px, 0); }
+}
+
+.horizon-plane {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 46%;
+  height: 160%;
+  transform-origin: center top;
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridForward 3s linear infinite;
+  will-change: transform;
+}
+
+:root:not(.dark) .horizon-plane {
+  background-image:
+    linear-gradient(to right, rgba(13, 148, 136, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.18) 1px, transparent 1px);
+}
+
+/* ============================================================================
+   Floating CSS 3D Glass Wireframe Cubes
+   ============================================================================ */
+.cube-anchor {
+  position: absolute;
+  perspective: 600px;
+}
+
+.mini-cube {
+  --size: 46px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.mini-cube-lg { --size: 68px; }
+.mini-cube-sm { --size: 32px; }
+
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  background: rgba(45, 212, 191, 0.04);
+  box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.08);
+  backface-visibility: visible;
+}
+
+:root:not(.dark) .cube-face {
+  border-color: rgba(13, 148, 136, 0.26);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.face-front  { transform: translateZ(calc(var(--size) / 2)); }
+.face-back   { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.face-right  { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.face-left   { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.face-top    { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+@keyframes cubeSpinSlow {
+  0%   { transform: translate3d(0, 0, 0) rotateX(18deg) rotateY(0deg); }
+  50%  { transform: translate3d(0, -18px, 0) rotateX(198deg) rotateY(180deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(378deg) rotateY(360deg); }
+}
+
+@keyframes cubeSpinReverse {
+  0%   { transform: translate3d(0, 0, 0) rotateX(-20deg) rotateY(360deg) rotateZ(0deg); }
+  50%  { transform: translate3d(0, 16px, 0) rotateX(160deg) rotateY(180deg) rotateZ(90deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(340deg) rotateY(0deg) rotateZ(180deg); }
+}
+
+@keyframes cubeSpinMid {
+  0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(12deg); }
+  50%  { transform: translate3d(10px, -14px, 0) rotateX(180deg) rotateY(180deg) rotateZ(192deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(360deg) rotateY(360deg) rotateZ(372deg); }
+}
+
+.cube-spin-slow { animation: cubeSpinSlow 24s linear infinite; }
+.cube-spin-reverse { animation: cubeSpinReverse 30s linear infinite; }
+.cube-spin-mid { animation: cubeSpinMid 19s linear infinite; }
+
+/* True 3D parallax elevation helpers */
+.depth-stage {
+  transform-style: preserve-3d;
+}
+.depth-layer-1 { transform: translateZ(24px); }
+.depth-layer-2 { transform: translateZ(42px); }
+.depth-layer-3 { transform: translateZ(60px); }
 
 /* Subtle glossy specular rim on primary pill CTA */
 .spatial-cta {
@@ -340,7 +449,9 @@
     scroll-behavior: auto;
   }
   .caret-blink,
-  .spatial-orb {
+  .spatial-orb,
+  .horizon-plane,
+  .mini-cube {
     animation: none !important;
   }
   .btn-press,

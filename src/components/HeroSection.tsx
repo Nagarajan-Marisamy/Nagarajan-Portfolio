@@ -15,6 +15,7 @@ import { useDeviceCapability } from '../hooks/useDeviceCapability';
 import { HeroPoster } from './HeroPoster';
 import { HeroSceneBoundary } from './HeroSceneBoundary';
 import { MagneticButton } from './MagneticButton';
+import { TiltCard } from './TiltCard';
 import { TypingLine } from './TypingLine';
 
 const HeroScene3D = lazy(() => import('./HeroScene3D'));
@@ -62,7 +63,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
       setMount3D(true);
       cleanup();
     };
-    const timer = window.setTimeout(activate, 1600);
+    const timer = window.setTimeout(activate, 250);
     const cleanup = () => {
       window.clearTimeout(timer);
       window.removeEventListener('pointermove', activate);
@@ -87,7 +88,10 @@ export function HeroSection({ isDark }: HeroSectionProps) {
           <div className="min-w-0 lg:col-span-7 space-y-6">
             <div className="space-y-4">
               <div className="surface-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 caption-4 text-[var(--text-secondary)]">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--highlight-green)]" />
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--highlight-green)] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--highlight-green)]" />
+                </span>
                 <span>{portfolio.meta.availabilityLabel}</span>
               </div>
 
@@ -187,14 +191,17 @@ export function HeroSection({ isDark }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right: Floating 3D Spatial Glass stage with scroll parallax */}
+          {/* Right: True layered 3D Spatial Glass stage with scroll parallax */}
           <motion.div
             ref={stageRef}
             className="min-w-0 lg:col-span-5"
             style={prefersReduced ? undefined : { y: stageY, scale: stageScale }}
           >
-            <div className="surface-card relative mx-auto flex aspect-[4/4.3] w-full max-w-[440px] items-center justify-center rounded-3xl p-4">
-              <div className="pointer-events-none absolute inset-3 overflow-hidden rounded-2xl">
+            <TiltCard
+              maxTilt={7}
+              className="surface-card depth-stage relative mx-auto flex aspect-[4/4.35] w-full max-w-[460px] items-center justify-center rounded-3xl p-4"
+            >
+              <div className="pointer-events-none absolute inset-2 overflow-hidden rounded-2xl">
                 {canUse3D && mount3D ? (
                   <HeroSceneBoundary fallback={<HeroPoster isDark={isDark} />}>
                     <Suspense fallback={<HeroPoster isDark={isDark} />}>
@@ -206,14 +213,14 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 )}
               </div>
 
-              {/* Floating frosted credential chip */}
-              <div className="surface-elevated absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md">
+              {/* Floating frosted credential chip popped forward in 3D space */}
+              <div className="surface-elevated depth-layer-3 absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md">
                 <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 <span className="caption-4 font-mono text-[var(--text-primary)]">ISO/IEC 27701</span>
               </div>
 
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="h-52 w-52 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-60 sm:w-60 lg:h-64 lg:w-64">
+              <div className="relative z-10 flex flex-col items-center depth-stage">
+                <div className="depth-layer-2 h-48 w-48 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
                   <img
                     src={portfolio.meta.photo.src}
                     alt={portfolio.meta.photo.alt}
@@ -225,7 +232,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="surface-elevated mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md">
+                <div className="surface-elevated depth-layer-3 mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md">
                   <p className="title-5 text-[var(--text-primary)]">
                     B.Tech IT, KPRIET
                   </p>
@@ -234,7 +241,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                   </p>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           </motion.div>
         </div>
       </div>
