@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 
 interface TiltCardProps {
   children: ReactNode;
@@ -7,19 +7,21 @@ interface TiltCardProps {
   disabled?: boolean;
 }
 
+/**
+ * Silky rAF throttled GPU 3D perspective tilt card.
+ * Updates DOM transform directly with zero React re-renders per mouse move.
+ * Automatically disabled on touch devices and prefers-reduced-motion.
+ */
 export function TiltCard({
   children,
   className = '',
-  maxTilt = 6,
+  maxTilt = 4,
   disabled = false,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<{ transform: string; glareX: number; glareY: number; active: boolean }>({
-    transform: 'perspective(900px) rotateX(0deg) rotateY(0deg)',
-    glareX: 50,
-    glareY: 50,
-    active: false,
-  });
+  const rafRef = useRef(0);
+  const targetRef = useRef({ rx: 0, ry: 0 });
+  const currentRef = useRef({ rx: 0, ry: 0 });
 
   const isDisabled =
     disabled ||
@@ -27,28 +29,49 @@ export function TiltCard({
       (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
         window.matchMedia('(pointer: coarse)').matches));
 
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const animate = () => {
+    const el = ref.current;
+    if (!el) {
+      rafRef.current = 0;
+      return;
+    }
+
+    const cur = currentRef.current;
+    const tgt = targetRef.current;
+    cur.rx += (tgt.rx - cur.rx) * 0.16;
+    cur.ry += (tgt.ry - cur.ry) * 0.16;
+
+    const settled = Math.abs(tgt.rx - cur.rx) < 0.02 && Math.abs(tgt.ry - cur.ry) < 0.02;
+    if (settled && tgt.rx === 0 && tgt.ry === 0) {
+      el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+      rafRef.current = 0;
+      return;
+    }
+
+    el.style.transform = `perspective(1000px) rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) translateZ(0)`;
+    rafRef.current = settled ? 0 : requestAnimationFrame(animate);
+  };
+
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     if (isDisabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * maxTilt * 2;
-    const rotateX = (0.5 - py) * maxTilt * 2;
-    setStyle({
-      transform: `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`,
-      glareX: px * 100,
-      glareY: py * 100,
-      active: true,
-    });
+    targetRef.current.ry = (px - 0.5) * maxTilt * 2;
+    targetRef.current.rx = (0.5 - py) * maxTilt * 2;
+    if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
   };
 
   const handleLeave = () => {
-    setStyle({
-      transform: 'perspective(900px) rotateX(0deg) rotateY(0deg)',
-      glareX: 50,
-      glareY: 50,
-      active: false,
-    });
+    targetRef.current.rx = 0;
+    targetRef.current.ry = 0;
+    if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
   };
 
   return (
@@ -57,19 +80,8 @@ export function TiltCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={`tilt-card relative overflow-hidden ${className}`}
-      style={isDisabled ? undefined : { transform: style.transform }}
     >
       {children}
-      {!isDisabled && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
-          style={{
-            opacity: style.active ? 1 : 0,
-            background: `radial-gradient(360px circle at ${style.glareX}% ${style.glareY}%, rgba(20, 184, 166, 0.11), transparent 65%)`,
-          }}
-        />
-      )}
     </div>
   );
 }

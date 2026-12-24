@@ -56,14 +56,14 @@ export function TypingLine({ items, staticFallback }: TypingLineProps) {
 
   if (reducedMotion) {
     return (
-      <span className="font-mono text-sm sm:text-base text-[var(--accent-strong)]">
+      <span className="body-5 font-mono text-[var(--accent-strong)]">
         {staticFallback}
       </span>
     );
   }
 
   return (
-    <span className="font-mono text-sm sm:text-base text-[var(--accent-strong)]" aria-live="off">
+    <span className="body-5 font-mono text-[var(--accent-strong)]" aria-live="off">
       <span className="sr-only">{staticFallback}</span>
       <span aria-hidden="true">
         {text}

@@ -9,7 +9,7 @@
       content="Portfolio of Nagarajan M, B.Tech Information Technology student at KPRIET and Co-Founder of Nexavanta Tech Solutions, focused on Cybersecurity, Python development, and Cloud & DevOps."
     />
     <meta name="author" content="Nagarajan M" />
-    <meta name="theme-color" content="#0A1628" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://nagarajanm-portfolio.vercel.app/" />
 
     <!-- Open Graph -->
@@ -47,9 +47,9 @@
           var saved = localStorage.getItem('theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = saved ? saved === 'dark' : true;
-          if (!saved && !prefersDark) isDark = true; // default dark navy aesthetic
+          if (!saved && !prefersDark) isDark = true;
           document.documentElement.classList.toggle('dark', isDark);
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#0A1628' : '#F6F8FB');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#000000' : '#FFFFFF');
         } catch (e) {}
       })();
     </script>

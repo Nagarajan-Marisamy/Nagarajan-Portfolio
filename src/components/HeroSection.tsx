@@ -1,6 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import {
+  ArrowRight,
+  DownloadSimple,
+  EnvelopeSimple,
+  GithubLogo,
+  LinkedinLogo,
+  MapPin,
+} from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 import { useDeviceCapability } from '../hooks/useDeviceCapability';
 import { HeroPoster } from './HeroPoster';
@@ -20,7 +27,6 @@ export function HeroSection({ isDark }: HeroSectionProps) {
   const [inView, setInView] = useState(true);
   const [mount3D, setMount3D] = useState(false);
 
-  // Pause WebGL rendering when hero leaves viewport
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -32,8 +38,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Defer lazy 3D chunk until first pointer/scroll interaction (or 3s idle)
-  // so initial paint, hydration, and interactivity are never blocked by WebGL init.
+  // Defer lazy WebGL chunk until interaction or brief idle so initial paint stays instant
   useEffect(() => {
     if (!canUse3D) {
       setMount3D(false);
@@ -46,7 +51,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
       setMount3D(true);
       cleanup();
     };
-    const timer = window.setTimeout(activate, 3000);
+    const timer = window.setTimeout(activate, 1800);
     const cleanup = () => {
       window.clearTimeout(timer);
       window.removeEventListener('pointermove', activate);
@@ -62,100 +67,86 @@ export function HeroSection({ isDark }: HeroSectionProps) {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex min-h-[calc(100vh-14rem)] items-center overflow-hidden py-12 sm:py-16 lg:py-20"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
-      {/* Subtle static ambient radial glow (no animated blur/filter) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full opacity-30"
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle, rgba(20,184,166,0.22) 0%, rgba(10,22,40,0) 70%)'
-            : 'radial-gradient(circle, rgba(13,148,136,0.14) 0%, rgba(246,248,251,0) 70%)',
-        }}
-      />
-
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Core recruiter scan in < 5 seconds */}
+          {/* Left: Single clear value proposition & primary action */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[var(--highlight-green)]"
-              />
-              <span>{portfolio.meta.availabilityLabel}</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-                {portfolio.meta.name}
+            <div className="space-y-4">
+              <h1 className="heading-1 hero-gradient-text max-w-[680px]">
+                Building secure software
+                <br />
+                from silicon to cloud
               </h1>
-              <div className="flex flex-wrap items-center gap-2 min-h-[28px]">
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
-                  Focus:
+
+              <p className="body-3 max-w-[680px] text-[var(--text-secondary)]">
+                I am {portfolio.meta.name}, a B.Tech IT student and Nexavanta cofounder
+                moving from electronics into cybersecurity, Python systems, and cloud engineering.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2 min-h-[24px]">
+                <span className="caption-4 font-mono text-[var(--text-muted)]">
+                  Focus
                 </span>
                 <TypingLine
                   items={portfolio.meta.typingItems}
                   staticFallback={portfolio.meta.roleLine}
                 />
               </div>
-              <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-                {portfolio.meta.pitch}
-              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <MagneticButton>
-                <a
-                  href={portfolio.meta.resumePdfUrl}
-                  download="Nagarajan-M-Resume.pdf"
-                  className="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#060E1A] hover:bg-[var(--accent-strong)]"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
-                </a>
-              </MagneticButton>
-
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <MagneticButton>
                 <Link
                   to="/projects"
-                  className="btn-press inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--border-accent)]"
+                  className="btn-press button-md inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
                 >
-                  <span>View Projects</span>
-                  <ArrowRight className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Explore projects</span>
+                  <ArrowRight className="h-4 w-4" weight="regular" aria-hidden="true" />
                 </Link>
               </MagneticButton>
+
+              <a
+                href={portfolio.meta.resumePdfUrl}
+                download="Nagarajan-M-Resume.pdf"
+                className="btn-press button-sm link-underline inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                <DownloadSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
+                <span>Download resume</span>
+              </a>
             </div>
 
-            {/* Quiet recruiter proof strip */}
+            {/* Proof strip directly under primary CTA */}
             <dl
               aria-label="Key highlights"
-              className="grid max-w-xl grid-cols-1 gap-3 pt-2 sm:grid-cols-3"
+              className="grid max-w-xl grid-cols-1 gap-3 pt-4 sm:grid-cols-3"
             >
               {portfolio.heroProof.map((item) => (
                 <div
                   key={item.value}
-                  className="surface-card rounded-xl px-3.5 py-2.5"
+                  className="surface-card rounded-xl px-4 py-3"
                 >
-                  <dt className="font-mono text-sm font-semibold text-[var(--accent-strong)]">
+                  <dt className="title-4 font-mono text-[var(--text-primary)]">
                     {item.value}
                   </dt>
-                  <dd className="text-[11px] text-[var(--text-muted)]">{item.label}</dd>
+                  <dd className="caption-5 mt-1 text-[var(--text-muted)]">
+                    {item.label}
+                  </dd>
                 </div>
               ))}
             </dl>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 caption-2 text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 {portfolio.meta.location}
               </span>
               <a
                 href={`mailto:${portfolio.contact.email}`}
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <Mail className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <EnvelopeSimple className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 Email
               </a>
               <a
@@ -164,7 +155,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <Linkedin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <LinkedinLogo className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 LinkedIn
               </a>
               <a
@@ -173,17 +164,16 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
-                <Github className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <GithubLogo className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 GitHub
               </a>
             </div>
           </div>
 
-          {/* Right: Portrait + Lightweight 3D Shield Backdrop */}
+          {/* Right: 3D architectural centerpiece framing LCP portrait (nested radii: 24px - 16px = 8px) */}
           <div ref={stageRef} className="lg:col-span-5">
-            <div className="relative mx-auto flex aspect-[4/4.3] w-full max-w-[440px] items-center justify-center rounded-3xl glass-panel p-5">
-              {/* Background layer: Static SVG poster or lazy R3F 3D scene */}
-              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+            <div className="surface-card relative mx-auto flex aspect-[4/4.2] w-full max-w-[440px] items-center justify-center rounded-3xl p-4">
+              <div className="pointer-events-none absolute inset-4 overflow-hidden rounded-lg">
                 {canUse3D && mount3D ? (
                   <HeroSceneBoundary fallback={<HeroPoster isDark={isDark} />}>
                     <Suspense fallback={<HeroPoster isDark={isDark} />}>
@@ -195,9 +185,8 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 )}
               </div>
 
-              {/* Foreground crisp portrait (LCP image, eager) */}
               <div className="relative z-10 flex flex-col items-center">
-                <div className="h-56 w-56 overflow-hidden rounded-2xl border-2 border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] shadow-xl sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+                <div className="h-52 w-52 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] sm:h-60 sm:w-60 lg:h-64 lg:w-64">
                   <img
                     src={portfolio.meta.photo.src}
                     alt={portfolio.meta.photo.alt}
@@ -209,12 +198,12 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-4 py-2 text-center shadow-sm">
-                  <p className="text-xs font-semibold text-[var(--text-primary)]">
-                    B.Tech IT · KPRIET
+                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-center">
+                  <p className="title-5 text-[var(--text-primary)]">
+                    B.Tech IT, KPRIET
                   </p>
-                  <p className="font-mono text-[11px] text-[var(--accent-strong)]">
-                    Co-Founder · Nexavanta
+                  <p className="caption-4 mt-0.5 font-mono text-[var(--accent-strong)]">
+                    Cofounder, Nexavanta
                   </p>
                 </div>
               </div>

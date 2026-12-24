@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, ExternalLink, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowSquareOut, Certificate, MagnifyingGlassPlus } from '@phosphor-icons/react';
 import {
   CERTIFICATE_CATEGORIES,
   portfolio,
@@ -25,7 +25,7 @@ export function CertificatesPage() {
     src: cert.full,
     alt: `${cert.title} certificate from ${cert.issuer}`,
     title: cert.title,
-    subtitle: `${cert.issuer} · ${cert.date}${cert.validity ? ` (${cert.validity})` : ''}`,
+    subtitle: `${cert.issuer}, ${cert.date}${cert.validity ? ` (${cert.validity})` : ''}`,
     width: cert.fullWidth,
     height: cert.fullHeight,
   }));
@@ -36,25 +36,22 @@ export function CertificatesPage() {
       : portfolio.certificates.filter((c) => c.category === cat).length;
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="pt-28 pb-16 sm:pt-32 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/certifications"
-          className="link-underline inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-strong)]"
+          className="link-underline button-sm inline-flex items-center gap-2 whitespace-nowrap text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" weight="regular" aria-hidden="true" />
           <span>Back to highlights</span>
         </Link>
 
         <div className="mt-6 flex flex-col gap-3">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-            Credentials Archive
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="heading-3 text-[var(--text-primary)]">
             All certifications ({portfolio.certificates.length})
           </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-[var(--text-muted)]">
-            Grouped by theme with the strongest credentials first. Click any card to view the full certificate image.
+          <p className="body-3 max-w-[680px] text-[var(--text-muted)]">
+            Grouped by category with the strongest credentials first. Select any card to view the full certificate image.
           </p>
         </div>
 
@@ -71,17 +68,20 @@ export function CertificatesPage() {
                 key={cat}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setActiveCategory(cat)}
-                className={`btn-press inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium cursor-pointer ${
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setSelectedIndex(null);
+                }}
+                className={`btn-press button-xsm inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 py-1.5 cursor-pointer ${
                   active
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[#060E1A]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[#000000]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{cat}</span>
                 <span
-                  className={`font-mono text-[11px] ${
-                    active ? 'text-[#060E1A]/80' : 'text-[var(--text-muted)]'
+                  className={`font-mono ${
+                    active ? 'text-[#000000]/75' : 'text-[var(--text-muted)]'
                   }`}
                 >
                   {countFor(cat)}
@@ -91,17 +91,17 @@ export function CertificatesPage() {
           })}
         </div>
 
-        {/* Flat cards — strictly NO tilt or 3D effects */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Flat cards, zero tilt, nested radius: 16px outer - 8px padding = 8px inner image */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cert, idx) => (
             <article
               key={cert.id}
-              className="surface-card flex h-full flex-col overflow-hidden rounded-2xl"
+              className="surface-card flex h-full flex-col justify-between rounded-2xl p-2 hover:border-[var(--border-strong)]"
             >
               <button
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-white cursor-pointer"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[#ffffff] cursor-pointer"
                 aria-label={`Open full certificate: ${cert.title}`}
               >
                 <img
@@ -111,32 +111,32 @@ export function CertificatesPage() {
                   height={cert.thumbHeight}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain p-2 transition-opacity duration-200 group-hover:opacity-90"
+                  className="h-full w-full object-contain p-2 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-90"
                 />
-                <span className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#060E1A]/75 text-white opacity-90">
-                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#d4d4d4] bg-[#ffffff]/90 text-[#0a0a0a]">
+                  <MagnifyingGlassPlus className="h-4 w-4" weight="regular" aria-hidden="true" />
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center justify-between gap-2 caption-4">
                     <span className="inline-flex items-center gap-1 font-mono text-[var(--accent-strong)]">
-                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Certificate className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                       {cert.category}
                     </span>
                     <span className="font-mono text-[var(--text-muted)]">{cert.date}</span>
                   </div>
-                  <h2 className="mt-2 text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                  <h2 className="title-4 mt-2 text-[var(--text-primary)]">
                     {cert.title}
                   </h2>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 caption-5 text-[var(--text-muted)]">
                   <span>{cert.issuer}</span>
                   <div className="flex items-center gap-2">
                     {cert.validity && (
-                      <span className="font-mono text-[11px] text-[var(--highlight-green)]">
+                      <span className="font-mono text-[var(--highlight-green)]">
                         {cert.validity}
                       </span>
                     )}
@@ -145,10 +145,10 @@ export function CertificatesPage() {
                         href={cert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-strong)]"
+                        className="link-underline inline-flex items-center gap-1 font-mono text-[var(--accent-strong)]"
                       >
                         Verify
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        <ArrowSquareOut className="h-3 w-3" weight="regular" aria-hidden="true" />
                       </a>
                     )}
                   </div>

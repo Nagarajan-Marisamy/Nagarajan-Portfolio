@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
 
 export interface LightboxImage {
   src: string;
@@ -87,28 +87,28 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={activeImage.title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#060E1A]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-[#000000]/85 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-2xl"
+        className="relative w-full max-w-5xl max-h-[90vh] flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-4 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[var(--border-subtle)]">
+        <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-semibold text-[var(--text-primary)] truncate">
+            <h3 className="title-2 text-[var(--text-primary)] truncate">
               {activeImage.title}
             </h3>
             {activeImage.subtitle && (
-              <p className="text-xs text-[var(--text-muted)] truncate">{activeImage.subtitle}</p>
+              <p className="caption-5 text-[var(--text-muted)] truncate">{activeImage.subtitle}</p>
             )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             {hasGallery && items && (
-              <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
+              <span className="caption-4 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-[var(--text-secondary)]">
                 {currentIndex + 1} / {items.length}
               </span>
             )}
@@ -117,22 +117,22 @@ export function Lightbox({
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="btn-press inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
+              className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" weight="regular" />
             </button>
           </div>
         </div>
 
-        <div className="relative flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center bg-[var(--bg-surface-elevated)]">
+        <div className="relative flex-1 overflow-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 sm:p-6 flex items-center justify-center">
           {hasGallery && (
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="btn-press absolute left-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] shadow-md hover:border-[var(--border-accent)] cursor-pointer"
+              className="btn-press absolute left-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <CaretLeft className="h-5 w-5" weight="regular" />
             </button>
           )}
 
@@ -142,7 +142,7 @@ export function Lightbox({
             width={activeImage.width}
             height={activeImage.height}
             decoding="async"
-            className="max-h-[72vh] w-auto max-w-full rounded-lg object-contain border border-[var(--border-subtle)] bg-white"
+            className="max-h-[70vh] w-auto max-w-full rounded-lg object-contain bg-[#ffffff]"
           />
 
           {hasGallery && (
@@ -150,9 +150,9 @@ export function Lightbox({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="btn-press absolute right-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] shadow-md hover:border-[var(--border-accent)] cursor-pointer"
+              className="btn-press absolute right-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
             >
-              <ChevronRight className="h-5 w-5" />
+              <CaretRight className="h-5 w-5" weight="regular" />
             </button>
           )}
         </div>

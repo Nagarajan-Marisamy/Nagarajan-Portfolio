@@ -6,7 +6,7 @@ interface MagneticButtonProps {
   strength?: number;
 }
 
-export function MagneticButton({ children, className = '', strength = 0.2 }: MagneticButtonProps) {
+export function MagneticButton({ children, className = '', strength = 0.16 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
@@ -30,7 +30,7 @@ export function MagneticButton({ children, className = '', strength = 0.2 }: Mag
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`inline-block transition-transform duration-150 ease-out ${className}`}
+      className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
       style={
         isDisabled
           ? undefined

@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Check, Copy, ExternalLink, Github, Lightbulb, Maximize2, Terminal } from 'lucide-react';
+import {
+  ArrowSquareOut,
+  Check,
+  Copy,
+  GithubLogo,
+  Lightbulb,
+  MagnifyingGlassPlus,
+  TerminalWindow,
+} from '@phosphor-icons/react';
 import { portfolio, type ProjectItem } from '../data/portfolio';
 import { Lightbox, type LightboxImage } from './Lightbox';
 import { Reveal } from './Reveal';
@@ -40,66 +48,69 @@ function ProjectCard({
   return (
     <Reveal delay={index * 0.05}>
       <TiltCard
-        maxTilt={4}
-        className="surface-card rounded-2xl p-6 sm:p-7 hover:border-[var(--border-accent)]"
+        maxTilt={3.5}
+        className="surface-card rounded-2xl p-6 sm:p-8 hover:border-[var(--border-strong)]"
       >
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-start">
-          {/* Left: Details */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left column: Problem, Solution, Highlights, Stack */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-[var(--accent-strong)]">
-                  0{index + 1} · {project.period}
+                <span className="caption-4 font-mono text-[var(--accent-strong)]">
+                  0{index + 1} &nbsp; {project.period}
                 </span>
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-strong)]"
+                    className="link-underline button-xsm inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{project.githubLabel ?? 'GitHub'}</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <GithubLogo className="h-4 w-4" weight="regular" aria-hidden="true" />
+                    <span>{project.githubLabel ?? 'View repository'}</span>
+                    <ArrowSquareOut className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                   </a>
                 )}
               </div>
 
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              <h3 className="heading-4 mt-2 text-[var(--text-primary)]">
                 {project.title}
               </h3>
-              <p className="mt-0.5 text-sm font-medium text-[var(--text-muted)]">
+              <p className="title-4 mt-1 text-[var(--text-muted)]">
                 {project.subtitle}
               </p>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <p className="caption-3 font-mono text-[var(--text-muted)]">
                     Problem
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="body-6 mt-2 text-[var(--text-secondary)]">
                     {project.problem}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <p className="caption-3 font-mono text-[var(--text-muted)]">
                     Solution
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="body-6 mt-2 text-[var(--text-secondary)]">
                     {project.solution}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2" aria-label={`${project.title} highlights`}>
+              <ul
+                className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2"
+                aria-label={`${project.title} highlights`}
+              >
                 {project.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-xs text-[var(--text-secondary)]"
+                    className="body-6 flex items-start gap-2 text-[var(--text-secondary)]"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                     />
                     <span>{item}</span>
                   </li>
@@ -112,24 +123,28 @@ function ProjectCard({
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
+                    className="caption-4 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-[var(--text-primary)]"
                   >
                     {tech}
                   </li>
                 ))}
               </ul>
 
-              <p className="flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
-                <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <p className="caption-2 flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-4 py-3 text-[var(--text-secondary)]">
+                <Lightbulb
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+                  weight="regular"
+                  aria-hidden="true"
+                />
                 <span>
-                  <strong className="font-semibold text-[var(--text-primary)]">What I learned:</strong>{' '}
+                  <strong className="body-4 text-[var(--text-primary)]">What I learned:</strong>{' '}
                   {project.learned}
                 </span>
               </p>
             </div>
           </div>
 
-          {/* Right: Screenshots or clean code placeholder */}
+          {/* Right column: Screenshot gallery + copyable command */}
           <div className="lg:col-span-5 flex flex-col gap-3">
             {currentShot ? (
               <>
@@ -139,7 +154,7 @@ function ProjectCard({
                   className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-left cursor-pointer"
                   aria-label={`Expand screenshot: ${currentShot.caption}`}
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--bg-surface-elevated)] flex items-center justify-center">
+                  <div className="aspect-[16/10] w-full overflow-hidden flex items-center justify-center p-2">
                     <img
                       src={currentShot.src}
                       alt={currentShot.alt}
@@ -147,21 +162,25 @@ function ProjectCard({
                       height={currentShot.height}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="h-full w-full rounded-lg object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                     />
                   </div>
-                  <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-[#060E1A]/75 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
-                    <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 text-[var(--text-primary)]">
+                    <MagnifyingGlassPlus className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                     Zoom
                   </span>
                 </button>
 
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs text-[var(--text-muted)] truncate">
+                  <p className="caption-5 text-[var(--text-muted)] truncate">
                     {currentShot.caption}
                   </p>
                   {project.screenshots.length > 1 && (
-                    <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label={`${project.title} screenshots`}>
+                    <div
+                      className="flex items-center gap-1.5 shrink-0"
+                      role="tablist"
+                      aria-label={`${project.title} screenshots`}
+                    >
                       {project.screenshots.map((shot, i) => (
                         <button
                           key={shot.src}
@@ -169,9 +188,9 @@ function ProjectCard({
                           role="tab"
                           aria-selected={i === activeShot}
                           onClick={() => setActiveShot(i)}
-                          className={`btn-press rounded-md px-2 py-1 font-mono text-[11px] border cursor-pointer ${
+                          className={`btn-press button-xsm rounded-md px-2.5 py-1 font-mono border cursor-pointer ${
                             i === activeShot
-                              ? 'border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent-strong)]'
+                              ? 'border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] text-[var(--accent-strong)]'
                               : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                           }`}
                         >
@@ -183,34 +202,34 @@ function ProjectCard({
                 </div>
               </>
             ) : (
-              <div className="flex aspect-[16/10] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[#060E1A] p-5 font-mono text-xs text-slate-300">
-                <div className="mb-3 flex items-center gap-1.5 text-slate-400">
-                  <Terminal className="h-3.5 w-3.5 text-[#14B8A6]" aria-hidden="true" />
+              <div className="flex aspect-[16/10] flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[#000000] p-6 font-mono caption-4 text-[#c4c4c4]">
+                <div className="mb-3 flex items-center gap-2 text-[#999999]">
+                  <TerminalWindow className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                   <span>{project.id}</span>
                 </div>
-                <code className="break-words text-[#5EEAD4]">{project.codeSnippet}</code>
+                <code className="break-words text-[var(--accent-strong)]">{project.codeSnippet}</code>
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#060E1A] px-3.5 py-2 font-mono text-[11px] text-slate-300">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#000000] px-3 py-2 font-mono caption-5 text-[#c4c4c4]">
               <div className="min-w-0 overflow-x-auto whitespace-nowrap">
-                <span className="text-[#14B8A6] select-none">$ </span>
+                <span className="text-[var(--accent)] select-none">$ </span>
                 <span>{project.codeSnippet}</span>
               </div>
               <button
                 type="button"
                 onClick={handleCopySnippet}
-                aria-label={copiedCmd ? 'Copied command' : `Copy ${project.title} command`}
-                className="btn-press inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-slate-900/90 px-2 py-1 text-[10px] text-slate-200 hover:border-[#14B8A6] hover:text-[#5EEAD4] cursor-pointer"
+                aria-label={copiedCmd ? 'Command copied' : `Copy ${project.title} command`}
+                className="btn-press button-xsm inline-flex shrink-0 items-center gap-1 rounded-md border border-[#272727] bg-[#181818] px-2 py-1 text-[#f5f5f5] hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)] cursor-pointer"
               >
                 {copiedCmd ? (
                   <>
-                    <Check className="h-3 w-3 text-[#4ADE80]" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[var(--highlight-green)]" weight="regular" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3 w-3" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                     <span>Copy</span>
                   </>
                 )}
@@ -223,28 +242,30 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  asSection?: boolean;
+}
+
+export function ProjectsSection({ asSection = false }: ProjectsSectionProps) {
   const [gallery, setGallery] = useState<{ items: LightboxImage[]; index: number } | null>(null);
+  const HeadingTag = asSection ? 'h2' : 'h1';
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-14 sm:py-20"
+      className={asSection ? 'py-16 sm:py-20' : 'pt-28 pb-16 sm:pt-32 sm:pb-20'}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-            Projects
-          </p>
-          <h1
+          <HeadingTag
             id="projects-heading"
-            className="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="heading-3 text-[var(--text-primary)]"
           >
             Selected engineering work
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--text-muted)]">
-            Four focused projects spanning defensive Python tooling, Java security architecture, IoT telemetry, and embedded hardware.
+          </HeadingTag>
+          <p className="body-3 mt-3 max-w-[680px] text-[var(--text-muted)]">
+            Four focused projects across defensive Python tooling, Java security architecture, IoT telemetry, and embedded hardware.
           </p>
         </Reveal>
 

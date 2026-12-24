@@ -7,11 +7,18 @@ interface ShieldSceneProps {
   isDark: boolean;
 }
 
-const PARTICLE_COUNT = 180;
-const MAX_TILT = 0.14; // ~8 degrees in radians
+const PARTICLE_COUNT = 140;
+const MAX_TILT = 0.2;
 
-function GeometricShield({ isDark }: ShieldSceneProps) {
-  const groupRef = useRef<THREE.Group>(null);
+/**
+ * Lightweight, architectural 3D geometric shield + faceted core.
+ * Pure low-poly primitives, no shadows, no postprocessing, zero texture fetches.
+ */
+function ArchitecturalCore({ isDark }: ShieldSceneProps) {
+  const outerRef = useRef<THREE.Group>(null);
+  const innerRef = useRef<THREE.Mesh>(null);
+  const ringARef = useRef<THREE.Mesh>(null);
+  const ringBRef = useRef<THREE.Mesh>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -23,21 +30,20 @@ function GeometricShield({ isDark }: ShieldSceneProps) {
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  // Ultra-light low-poly extruded shield (no bevels -> fast geometry & shader compile)
   const shieldGeo = useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(0, 1.32);
-    shape.lineTo(1.02, 0.88);
-    shape.lineTo(0.92, -0.18);
-    shape.lineTo(0.45, -0.96);
-    shape.lineTo(0, -1.28);
-    shape.lineTo(-0.45, -0.96);
-    shape.lineTo(-0.92, -0.18);
-    shape.lineTo(-1.02, 0.88);
+    shape.moveTo(0, 1.42);
+    shape.lineTo(1.1, 0.96);
+    shape.lineTo(0.98, -0.2);
+    shape.lineTo(0.48, -1.04);
+    shape.lineTo(0, -1.38);
+    shape.lineTo(-0.48, -1.04);
+    shape.lineTo(-0.98, -0.2);
+    shape.lineTo(-1.1, 0.96);
     shape.closePath();
 
     const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.2,
+      depth: 0.24,
       bevelEnabled: false,
       curveSegments: 1,
     });
@@ -45,17 +51,15 @@ function GeometricShield({ isDark }: ShieldSceneProps) {
     return geo;
   }, []);
 
-  // 180 lightweight particles distributed in a wide orbit
   const particlePositions = useMemo(() => {
     const arr = new Float32Array(PARTICLE_COUNT * 3);
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const angle = (i / PARTICLE_COUNT) * Math.PI * 2 + (i % 7) * 0.43;
-      const radius = 2.0 + ((i * 37) % 100) / 55;
-      const zSpread = (((i * 53) % 100) / 100 - 0.5) * 2.2;
-      const yJitter = (((i * 29) % 100) / 100 - 0.5) * 1.2;
-      arr[i * 3] = Math.cos(angle) * radius;
-      arr[i * 3 + 1] = Math.sin(angle) * radius * 0.8 + yJitter * 0.35;
-      arr[i * 3 + 2] = zSpread;
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / PARTICLE_COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const radius = 2.05 + ((i * 23) % 100) / 160;
+      arr[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      arr[i * 3 + 1] = radius * Math.cos(phi);
+      arr[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
     }
     return arr;
   }, []);
@@ -67,67 +71,95 @@ function GeometricShield({ isDark }: ShieldSceneProps) {
   }, [shieldGeo]);
 
   useFrame((state, delta) => {
-    if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
-    const targetRotY = t * 0.16 + pointerRef.current.x * MAX_TILT * 2.2;
-    const targetRotX = pointerRef.current.y * MAX_TILT * 1.4;
-    const lerp = Math.min(1, delta * 3.5);
-    groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * lerp;
-    groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * lerp;
+    const lerp = Math.min(1, delta * 3.8);
+
+    if (outerRef.current) {
+      const targetRotY = t * 0.14 + pointerRef.current.x * MAX_TILT * 2.1;
+      const targetRotX = pointerRef.current.y * MAX_TILT * 1.3;
+      outerRef.current.rotation.y += (targetRotY - outerRef.current.rotation.y) * lerp;
+      outerRef.current.rotation.x += (targetRotX - outerRef.current.rotation.x) * lerp;
+    }
+
+    if (innerRef.current) {
+      innerRef.current.rotation.x = t * 0.22;
+      innerRef.current.rotation.y = -t * 0.3;
+    }
+
+    if (ringARef.current) {
+      ringARef.current.rotation.z = t * 0.18;
+    }
+
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z = -t * 0.12;
+    }
   });
 
-  const shieldColor = isDark ? '#0F2544' : '#DCE7F3';
-  const accentColor = isDark ? '#14B8A6' : '#0D9488';
-  const wireColor = isDark ? '#5EEAD4' : '#0F766E';
-  const particleColor = isDark ? '#2DD4BF' : '#0D9488';
+  const bodyColor = isDark ? '#181818' : '#efefef';
+  const wireColor = isDark ? '#2dd4bf' : '#0f766e';
+  const accentColor = isDark ? '#14b8a6' : '#0d9488';
+  const subtleRing = isDark ? '#313131' : '#d4d4d4';
 
   return (
     <>
-      <ambientLight intensity={isDark ? 0.9 : 1.1} />
-      <directionalLight position={[4, 5, 6]} intensity={isDark ? 1.1 : 0.9} color={accentColor} />
+      <ambientLight intensity={isDark ? 0.9 : 1.15} />
+      <directionalLight position={[5, 5, 6]} intensity={isDark ? 1.4 : 0.95} color={wireColor} />
+      <directionalLight position={[-5, -3, 3]} intensity={0.45} color={isDark ? '#f5f5f5' : '#0a0a0a'} />
 
-      <Float speed={1.4} rotationIntensity={0.08} floatIntensity={0.2}>
-        <group ref={groupRef} scale={1.08}>
-          {/* Lightweight Lambert shader instead of PBR Standard shader */}
+      <Float speed={1.5} rotationIntensity={0.08} floatIntensity={0.18}>
+        <group ref={outerRef} scale={1.06}>
           <mesh geometry={shieldGeo}>
             <meshLambertMaterial
-              color={shieldColor}
+              color={bodyColor}
               transparent
-              opacity={isDark ? 0.56 : 0.46}
+              opacity={isDark ? 0.62 : 0.54}
             />
           </mesh>
 
-          <mesh geometry={shieldGeo} scale={1.03}>
+          <mesh geometry={shieldGeo} scale={1.025}>
             <meshBasicMaterial
               color={wireColor}
               wireframe
               transparent
-              opacity={isDark ? 0.3 : 0.24}
+              opacity={isDark ? 0.34 : 0.28}
             />
           </mesh>
 
-          <mesh rotation={[Math.PI * 0.42, 0.25, 0]}>
-            <torusGeometry args={[1.72, 0.014, 5, 40]} />
-            <meshBasicMaterial color={accentColor} transparent opacity={0.4} />
+          <mesh ref={innerRef} scale={0.62}>
+            <icosahedronGeometry args={[1, 0]} />
+            <meshBasicMaterial
+              color={accentColor}
+              wireframe
+              transparent
+              opacity={isDark ? 0.5 : 0.4}
+            />
           </mesh>
 
-          <mesh rotation={[-Math.PI * 0.35, -0.3, 0.2]}>
-            <torusGeometry args={[2.0, 0.01, 5, 40]} />
-            <meshBasicMaterial color={wireColor} transparent opacity={0.22} />
+          <mesh ref={ringARef} rotation={[Math.PI * 0.42, 0.26, 0]}>
+            <torusGeometry args={[1.76, 0.012, 5, 48]} />
+            <meshBasicMaterial color={accentColor} transparent opacity={0.55} />
+          </mesh>
+
+          <mesh ref={ringBRef} rotation={[-Math.PI * 0.34, -0.34, 0.2]}>
+            <torusGeometry args={[2.05, 0.01, 5, 48]} />
+            <meshBasicMaterial color={subtleRing} transparent opacity={0.8} />
           </mesh>
         </group>
       </Float>
 
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[particlePositions, 3]} />
+          <bufferAttribute
+            attach="attributes-position"
+            args={[particlePositions, 3]}
+          />
         </bufferGeometry>
         <pointsMaterial
-          color={particleColor}
-          size={0.042}
+          color={accentColor}
+          size={0.036}
           sizeAttenuation
           transparent
-          opacity={isDark ? 0.55 : 0.42}
+          opacity={isDark ? 0.58 : 0.42}
           depthWrite={false}
         />
       </points>
@@ -144,13 +176,17 @@ export default function HeroScene3D({ isDark, active }: HeroScene3DProps) {
   return (
     <Canvas
       dpr={[1, 1.5]}
-      frameloop={active ? 'always' : 'demand'}
-      camera={{ position: [0, 0, 5.2], fov: 44 }}
-      gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
-      className="h-full w-full"
-      aria-hidden="true"
+      frameloop={active ? 'always' : 'never'}
+      camera={{ position: [0, 0, 5.1], fov: 42 }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        stencil: false,
+      }}
+      style={{ width: '100%', height: '100%' }}
     >
-      <GeometricShield isDark={isDark} />
+      <ArchitecturalCore isDark={isDark} />
     </Canvas>
   );
 }

@@ -1,13 +1,8 @@
 export const DEFAULT_TITLE = 'Nagarajan M — Cybersecurity, Python & Cloud Portfolio';
 
 export const routeLoaders = {
-  about: () => import('./components/AboutSection'),
-  skills: () => import('./components/SkillsSection'),
-  projects: () => import('./components/ProjectsSection'),
   experience: () => import('./pages/ExperiencePage'),
-  certifications: () => import('./components/CertificationsSection'),
   certificates: () => import('./pages/CertificatesPage'),
-  contact: () => import('./components/ContactSection'),
   resume: () => import('./pages/ResumePage'),
   notFound: () => import('./pages/NotFoundPage'),
 };
@@ -15,14 +10,9 @@ export const routeLoaders = {
 const prefetched = new Set<string>();
 
 const pathToLoader: Record<string, () => Promise<unknown>> = {
-  '/about': routeLoaders.about,
-  '/skills': routeLoaders.skills,
-  '/projects': routeLoaders.projects,
   '/experience': routeLoaders.experience,
   '/leadership': routeLoaders.experience,
-  '/certifications': routeLoaders.certifications,
   '/certificates': routeLoaders.certificates,
-  '/contact': routeLoaders.contact,
   '/resume': routeLoaders.resume,
 };
 

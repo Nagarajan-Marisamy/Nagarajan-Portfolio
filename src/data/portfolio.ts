@@ -108,7 +108,7 @@ export const portfolio = {
       'Embedded & IoT Systems',
     ],
     pitch:
-      'B.Tech IT student and Nexavanta co-founder moving from electronics and embedded systems into cybersecurity, Python development, and cloud.',
+      'B.Tech IT student and Nexavanta cofounder moving from electronics and embedded systems into cybersecurity, Python development, and cloud.',
     availabilityLabel: 'Open to internships & campus placements',
     photo: {
       src: '/images/profile.webp',
@@ -140,8 +140,8 @@ export const portfolio = {
   about: {
     heading: 'From circuits to secure software.',
     paragraphs: [
-      'I started my engineering journey in Electronics and Communication Engineering, working close to sensors, microcontrollers, PCBs, and manufacturing floors. Today I am pursuing a B.Tech in Information Technology (Lateral Entry) at KPR Institute of Engineering and Technology, channeling that hardware-first discipline into cybersecurity, Python development, and cloud fundamentals.',
-      'That combination shapes how I build: I like tracing how systems actually behave underneath — whether preventing ZIP Bomb exploits in Python, enforcing role-based access and lock ordering in Java, or streaming live telemetry from an ESP32 wearable.',
+      'I started my engineering journey in Electronics and Communication Engineering, working close to sensors, microcontrollers, PCBs, and manufacturing floors. Today I am pursuing a B.Tech in Information Technology (Lateral Entry) at KPR Institute of Engineering and Technology, channeling that hardware first discipline into cybersecurity, Python development, and cloud fundamentals.',
+      'That combination shapes how I build: I like tracing how systems actually behave underneath, whether preventing ZIP Bomb exploits in Python, enforcing role based access and lock ordering in Java, or streaming live telemetry from an ESP32 wearable.',
     ],
     quickFacts: [
       { label: 'Focus', value: 'Cybersecurity · Python · Cloud' },
@@ -206,14 +206,14 @@ export const portfolio = {
       problem:
         'Untrusted .zip archives can overwrite system files via path traversal (ZIP Slip), exhaust disk/RAM with extreme compression ratios (ZIP Bombs), or conceal risky executable extensions.',
       solution:
-        'Built a Python security utility using only the standard library that inspects archives before extraction, enforces strict policy limits, blocks traversal paths, warns on hidden/unsafe files, and exports SHA-256-backed JSON audit reports through both a CLI and Tkinter GUI.',
+        'Built a Python security utility using only the standard library that inspects archives before extraction, enforces strict policy limits, blocks traversal paths, warns on hidden or unsafe files, and exports SHA256 backed JSON audit reports through both a CLI and Tkinter GUI.',
       learned:
         'Defensive archive parsing means validating every entry path and uncompressed ceiling before a single byte hits disk.',
       highlights: [
         '100:1 max compression ratio',
         '500 MB total uncompressed cap',
         '10,000 file count limit',
-        '100 MB single-file cap & depth 5',
+        '100 MB single file cap & depth 5',
       ],
       stack: ['Python', 'Standard Library', 'Tkinter GUI', 'CLI', 'JSON Audit Reports'],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/ArchiveGuard',
@@ -239,19 +239,19 @@ export const portfolio = {
     {
       id: 'security-management-system',
       title: 'Security Management System',
-      subtitle: 'Java RBAC, PBKDF2 & Deadlock-Safe Console App',
+      subtitle: 'Java RBAC, PBKDF2 & Deadlock Safe Console App',
       period: 'Aug – Sep 2026',
       problem:
         'Managing privileged accounts safely requires separating duties across roles, never storing plaintext credentials, maintaining traceable logs, and avoiding concurrency deadlocks under parallel monitoring.',
       solution:
-        'Engineered a console-based Java (JDK 17+) application implementing role-based access control (ADMIN, OFFICER, USER), salted PBKDF2 password hashing, timestamped audit logging persisted to disk, exception handling, multithreaded monitoring, and deadlock prevention using a consistent lock order.',
+        'Engineered a console based Java (JDK 17+) application implementing role based access control (ADMIN, OFFICER, USER), salted PBKDF2 password hashing, timestamped audit logging persisted to disk, exception handling, multithreaded monitoring, and deadlock prevention using a consistent lock order.',
       learned:
         'Consistent lock ordering turns subtle race and deadlock bugs into predictable, auditable control flow.',
       highlights: [
         'ADMIN / OFFICER / USER roles',
         'Salted PBKDF2 password hashing',
         'Audit log & file persistence',
-        'Multithreaded lock-order demo',
+        'Multithreaded lock order demo',
       ],
       stack: ['Java (JDK 17+)', 'PBKDF2', 'RBAC', 'Multithreading', 'Audit Logging'],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/Security-Management-System',
@@ -276,17 +276,17 @@ export const portfolio = {
     },
     {
       id: 'iot-wearable-health-monitor',
-      title: 'IoT-Based Wearable Health Monitoring System',
+      title: 'IoT Wearable Health Monitoring System',
       subtitle: 'Diploma Project · ESP32 + MAX30102 + ThingSpeak',
       period: 'Jan – Mar 2026',
       problem:
-        'Capturing real-time heart-rate readings on a portable wearable requires compact low-power hardware paired with an accessible remote monitoring view.',
+        'Capturing real time heart rate readings on a portable wearable requires compact low power hardware paired with an accessible remote monitoring view.',
       solution:
-        'Designed a Li-ion-powered wearable combining an ESP32 microcontroller and MAX30102 sensor to track heart rate in real time, streaming telemetry to a ThingSpeak dashboard with a companion web interface deployed on Vercel.',
+        'Designed a Li ion powered wearable combining an ESP32 microcontroller and MAX30102 sensor to track heart rate in real time, streaming telemetry to a ThingSpeak dashboard with a companion web interface deployed on Vercel.',
       learned:
-        'End-to-end IoT reliability depends as much on power regulation and clean telemetry transport as on sensor code.',
+        'End to end IoT reliability depends as much on power regulation and clean telemetry transport as on sensor code.',
       highlights: [
-        'Li-ion powered wearable strap',
+        'Li ion powered wearable strap',
         'ESP32 + MAX30102 sensing',
         'Live ThingSpeak telemetry',
         'Companion Vercel web UI',
@@ -318,11 +318,11 @@ export const portfolio = {
       subtitle: 'Arduino Uno · HC-SR04 · I2C OLED (128×64)',
       period: 'Sep 2025',
       problem:
-        'Quick tabletop measurements often benefit from a compact, standalone non-contact readout that switches easily between metric and imperial units.',
+        'Quick tabletop measurements often benefit from a compact, standalone non contact readout that switches easily between metric and imperial units.',
       solution:
-        'Built an enclosed real-time distance measurement device using an Arduino Uno, HC-SR04 ultrasonic sensor, and an I2C 128×64 OLED display, with a push button to cycle between centimeters, inches, meters, and feet.',
+        'Built an enclosed real time distance measurement device using an Arduino Uno, HC SR04 ultrasonic sensor, and an I2C 128×64 OLED display, with a push button to cycle between centimeters, inches, meters, and feet.',
       learned:
-        'Pairing simple echo-timing firmware with tactile unit switching and an enclosure makes a bench circuit genuinely usable.',
+        'Pairing simple echo timing firmware with tactile unit switching and an enclosure makes a bench circuit genuinely usable.',
       highlights: [
         'Arduino Uno + HC-SR04 sensor',
         'I2C 128×64 OLED display',
@@ -354,7 +354,7 @@ export const portfolio = {
 
   experience: [
     {
-      role: 'Co-Founder',
+      role: 'Cofounder',
       organization: 'Nexavanta Tech Solutions',
       location: 'Coimbatore, Tamil Nadu',
       period: 'Oct 2026 – Present',
@@ -366,7 +366,7 @@ export const portfolio = {
         alt: 'Nexavanta Tech Solutions logo',
       },
       bullets: [
-        'Co-founded an MSME-registered technology consultancy focused on delivering software and technology-driven solutions.',
+        'Cofounded an MSME registered technology consultancy focused on delivering software and technology driven solutions.',
         'Contribute to business development, product planning, and technology solution development.',
         'Collaborate on identifying client requirements and exploring solutions across web applications, mobile platforms, and emerging technologies.',
       ],
@@ -378,7 +378,7 @@ export const portfolio = {
       period: 'May 2025 – Jun 2025',
       badge: 'Industrial Training',
       bullets: [
-        'Gained hands-on industrial exposure to electrical and electronic component manufacturing and operations.',
+        'Gained direct industrial exposure to electrical and electronic component manufacturing and operations.',
         'Observed manufacturing processes, component assembly, testing procedures, and industrial workflows.',
         'Developed an understanding of production standards and quality control practices.',
       ],
@@ -391,7 +391,7 @@ export const portfolio = {
       organization: 'CIT Sandwich Polytechnic College',
       period: 'Jun 2025 – May 2026',
       summary:
-        'Supported final-year ECE peers throughout placement season by leading readiness training and coordinating between students and visiting recruiters.',
+        'Supported final year ECE peers throughout placement season by leading readiness training and coordinating between students and visiting recruiters.',
       highlights: [
         'Taught aptitude classes covering quantitative, logical, and verbal reasoning.',
         'Organized group discussions and mock interviews to strengthen communication confidence.',

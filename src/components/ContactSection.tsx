@@ -1,27 +1,34 @@
 import { useState, type FormEvent } from 'react';
 import {
+  ArrowSquareOut,
   Check,
   Copy,
-  ExternalLink,
-  Github,
+  EnvelopeSimple,
+  GithubLogo,
   Globe,
-  Linkedin,
-  Mail,
-  Send,
-} from 'lucide-react';
+  LinkedinLogo,
+  PaperPlaneRight,
+} from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 import { MagneticButton } from './MagneticButton';
 import { Reveal } from './Reveal';
 
 type FormStatus = 'idle' | 'submitting' | 'sent' | 'mailto' | 'error';
 
-export function ContactSection() {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface ContactSectionProps {
+  asSection?: boolean;
+}
+
+export function ContactSection({ asSection = false }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const HeadingTag = asSection ? 'h2' : 'h1';
 
   const handleCopy = async () => {
     try {
@@ -43,16 +50,22 @@ export function ContactSection() {
 
     if (!cleanName || !cleanEmail || !cleanMessage) {
       setStatus('error');
-      setErrorMsg('Please fill in your name, email, and message.');
+      setErrorMsg('Enter your name, email address, and message to continue.');
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(cleanEmail)) {
+      setStatus('error');
+      setErrorMsg('Enter a valid email address such as name@company.com.');
       return;
     }
 
     const endpoint = portfolio.contact.formEndpoint.trim();
 
     if (!endpoint) {
-      const subject = encodeURIComponent(`Placement Inquiry from ${cleanName}`);
+      const subject = encodeURIComponent(`Placement inquiry from ${cleanName}`);
       const body = encodeURIComponent(
-        `${cleanMessage}\n\n— ${cleanName}\nReply to: ${cleanEmail}`
+        `${cleanMessage}\n\n${cleanName}\nReply to: ${cleanEmail}`
       );
       window.location.href = `mailto:${portfolio.contact.email}?subject=${subject}&body=${body}`;
       setStatus('mailto');
@@ -73,37 +86,34 @@ export function ContactSection() {
       setMessage('');
     } catch {
       setStatus('error');
-      setErrorMsg('Could not send right now. Please email me directly or copy my address.');
+      setErrorMsg('Message delivery failed. Copy the email address on the left and send directly.');
     }
   };
 
   const inputClass =
-    'w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40';
+    'w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-2.5 body-6 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[var(--accent)] focus:outline-none';
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-14 sm:py-20"
+      className={asSection ? 'py-16 sm:py-24' : 'pt-28 pb-16 sm:pt-32 sm:pb-24'}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div className="surface-card rounded-3xl p-6 sm:p-10 lg:p-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               {/* Left: Direct channels */}
-              <div className="lg:col-span-6 space-y-5">
+              <div className="lg:col-span-6 space-y-6">
                 <div className="space-y-3">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-                    Contact
-                  </p>
-                  <h1
+                  <HeadingTag
                     id="contact-heading"
-                    className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+                    className="heading-3 max-w-[520px] text-[var(--text-primary)]"
                   >
-                    Let&apos;s connect for placements &amp; internships.
-                  </h1>
-                  <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-                    Based in {portfolio.meta.location}. Happy to discuss campus placement roles, internships in cybersecurity, Python development, or cloud &amp; DevOps.
+                    Connect for placements and internships
+                  </HeadingTag>
+                  <p className="body-3 max-w-[520px] text-[var(--text-secondary)]">
+                    Based in {portfolio.meta.location}. Open to campus placement roles and internships in cybersecurity, Python development, and cloud engineering.
                   </p>
                 </div>
 
@@ -111,9 +121,9 @@ export function ContactSection() {
                   <MagneticButton>
                     <a
                       href={`mailto:${portfolio.contact.email}`}
-                      className="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#060E1A] hover:bg-[var(--accent-strong)]"
+                      className="btn-press button-md inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
                     >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <EnvelopeSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
                       <span>Email directly</span>
                     </a>
                   </MagneticButton>
@@ -121,16 +131,16 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="btn-press inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
+                    className="btn-press caption-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[var(--highlight-green)]" aria-hidden="true" />
-                        <span>Copied!</span>
+                        <Check className="h-4 w-4 text-[var(--highlight-green)]" weight="regular" aria-hidden="true" />
+                        <span>Email copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                        <Copy className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                         <span>{portfolio.contact.email}</span>
                       </>
                     )}
@@ -142,80 +152,80 @@ export function ContactSection() {
                     href={portfolio.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="surface-card btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 hover:border-[var(--border-accent)]"
+                    className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <Linkedin className="h-5 w-5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                      <LinkedinLogo className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--text-primary)]">LinkedIn</p>
-                        <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                        <p className="title-4 text-[var(--text-primary)]">LinkedIn</p>
+                        <p className="caption-5 truncate font-mono text-[var(--text-muted)]">
                           {portfolio.contact.linkedinLabel}
                         </p>
                       </div>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+                    <ArrowSquareOut className="h-4 w-4 text-[var(--text-muted)] shrink-0" weight="regular" aria-hidden="true" />
                   </a>
 
                   <a
                     href={portfolio.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="surface-card btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 hover:border-[var(--border-accent)]"
+                    className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <Github className="h-5 w-5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                      <GithubLogo className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--text-primary)]">GitHub</p>
-                        <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                        <p className="title-4 text-[var(--text-primary)]">GitHub</p>
+                        <p className="caption-5 truncate font-mono text-[var(--text-muted)]">
                           {portfolio.contact.githubLabel}
                         </p>
                       </div>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+                    <ArrowSquareOut className="h-4 w-4 text-[var(--text-muted)] shrink-0" weight="regular" aria-hidden="true" />
                   </a>
 
                   <a
                     href={portfolio.contact.companySite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="surface-card btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 hover:border-[var(--border-accent)]"
+                    className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <Globe className="h-5 w-5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                      <Globe className="h-5 w-5 text-[var(--accent)] shrink-0" weight="regular" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--text-primary)]">
+                        <p className="title-4 text-[var(--text-primary)]">
                           Nexavanta Tech Solutions
                         </p>
-                        <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                        <p className="caption-5 truncate font-mono text-[var(--text-muted)]">
                           {portfolio.contact.companySiteLabel}
                         </p>
                       </div>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+                    <ArrowSquareOut className="h-4 w-4 text-[var(--text-muted)] shrink-0" weight="regular" aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              {/* Right: Quick recruiter message form */}
+              {/* Right: Recruiter message form (nested radius: 24px - 16px = 8px inner inputs) */}
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="lg:col-span-6 surface-card rounded-2xl p-6 space-y-4"
+                className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6 space-y-4"
                 aria-label="Send a message"
               >
                 <div>
-                  <h2 className="text-base font-semibold text-[var(--text-primary)]">
-                    Send a quick message
-                  </h2>
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  <h3 className="title-2 text-[var(--text-primary)]">
+                    Send a message
+                  </h3>
+                  <p className="caption-2 mt-1 text-[var(--text-muted)]">
                     {portfolio.contact.formEndpoint
-                      ? 'Messages go straight to my inbox.'
-                      : 'Opens a pre-filled draft in your email app for quick sending.'}
+                      ? 'Messages deliver directly to my inbox.'
+                      : 'Opens a prepared draft in your email application.'}
                   </p>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <div className="space-y-2">
+                  <label htmlFor="contact-name" className="title-5 block text-[var(--text-secondary)]">
                     Name
                   </label>
                   <input
@@ -225,13 +235,13 @@ export function ContactSection() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name / company"
+                    placeholder="Your name or company"
                     className={inputClass}
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <div className="space-y-2">
+                  <label htmlFor="contact-email" className="title-5 block text-[var(--text-secondary)]">
                     Email
                   </label>
                   <input
@@ -241,13 +251,13 @@ export function ContactSection() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
+                    placeholder="name@company.com"
                     className={inputClass}
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-message" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <div className="space-y-2">
+                  <label htmlFor="contact-message" className="title-5 block text-[var(--text-secondary)]">
                     Message
                   </label>
                   <textarea
@@ -257,7 +267,7 @@ export function ContactSection() {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Role, internship details, or interview schedule..."
+                    placeholder="Share role details, internship timelines, or interview availability."
                     className={`${inputClass} resize-y`}
                   />
                 </div>
@@ -265,24 +275,24 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[#060E1A] hover:bg-[var(--accent-strong)] disabled:opacity-60 cursor-pointer"
+                  className="btn-press button-md inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)] disabled:opacity-60 cursor-pointer"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>{status === 'submitting' ? 'Sending…' : 'Send Message'}</span>
+                  <PaperPlaneRight className="h-4 w-4" weight="regular" aria-hidden="true" />
+                  <span>{status === 'submitting' ? 'Sending message' : 'Send message'}</span>
                 </button>
 
                 {status === 'sent' && (
-                  <p role="status" className="text-xs font-medium text-[var(--highlight-green)]">
-                    Message sent — thank you for reaching out!
+                  <p role="status" className="caption-4 text-[var(--highlight-green)]">
+                    Message sent to Nagarajan M.
                   </p>
                 )}
                 {status === 'mailto' && (
-                  <p role="status" className="text-xs text-[var(--accent-strong)]">
-                    Opened a pre-filled email draft in your mail app. You can also copy my email address on the left.
+                  <p role="status" className="caption-4 text-[var(--accent-strong)]">
+                    Prepared email draft opened in your mail application.
                   </p>
                 )}
                 {status === 'error' && errorMsg && (
-                  <p role="alert" className="text-xs font-medium text-rose-500">
+                  <p role="alert" className="caption-4 text-rose-500">
                     {errorMsg}
                   </p>
                 )}

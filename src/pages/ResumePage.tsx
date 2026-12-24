@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Printer } from 'lucide-react';
+import { ArrowLeft, DownloadSimple, Printer } from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 
 export function ResumePage() {
@@ -11,86 +11,88 @@ export function ResumePage() {
   const topCerts = portfolio.certificates.filter((c) => c.featured);
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="pt-28 pb-16 sm:pt-32 sm:pb-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/"
-            className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-strong)]"
+            className="link-underline button-sm inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" weight="regular" aria-hidden="true" />
             <span>Back to portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn-press inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
+              className="btn-press button-sm inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
             >
-              <Printer className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <Printer className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
               <span>Print</span>
             </button>
             <a
               href={portfolio.meta.resumePdfUrl}
               download="Nagarajan-M-Resume.pdf"
-              className="btn-press inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#060E1A] hover:bg-[var(--accent-strong)]"
+              className="btn-press button-sm inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <DownloadSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
               <span>Download PDF</span>
             </a>
           </div>
         </div>
 
         <article className="print-sheet surface-card rounded-2xl p-6 sm:p-10 space-y-6">
-          <header className="border-b border-[var(--border-subtle)] pb-5">
-            <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          <header className="space-y-2">
+            <h1 className="heading-4 text-[var(--text-primary)]">
               {portfolio.meta.name}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[var(--accent-strong)]">
+            <p className="title-4 text-[var(--accent-strong)]">
               {portfolio.meta.roleLine}
             </p>
-            <p className="mt-2 text-xs text-[var(--text-secondary)] flex flex-wrap gap-x-3 gap-y-1">
+            <p className="caption-5 flex flex-wrap gap-x-3 gap-y-1 text-[var(--text-secondary)]">
               <span>{portfolio.meta.location}</span>
-              <span>·</span>
+              <span>/</span>
               <a href={`mailto:${portfolio.contact.email}`} className="underline">
                 {portfolio.contact.email}
               </a>
-              <span>·</span>
+              <span>/</span>
               <a href={portfolio.contact.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
                 {portfolio.contact.linkedinLabel}
               </a>
-              <span>·</span>
+              <span>/</span>
               <a href={portfolio.contact.github} target="_blank" rel="noopener noreferrer" className="underline">
                 {portfolio.contact.githubLabel}
               </a>
             </p>
           </header>
 
+          <div aria-hidden="true" className="h-px w-full bg-[var(--border-subtle)]" />
+
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
               Summary
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="body-6 mt-2 text-[var(--text-secondary)]">
               {portfolio.about.paragraphs[0]}
             </p>
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
               Education
             </h2>
             <div className="mt-2 space-y-3">
               {portfolio.education.map((edu) => (
                 <div key={edu.degree} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                   <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">{edu.degree}</p>
-                    <p className="text-xs text-[var(--text-secondary)]">
+                    <p className="title-4 text-[var(--text-primary)]">{edu.degree}</p>
+                    <p className="caption-5 text-[var(--text-secondary)]">
                       {edu.institution}, {edu.location}
-                      {edu.highlight ? ` · ${edu.highlight}` : ''}
+                      {edu.highlight ? `, ${edu.highlight}` : ''}
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                  <span className="caption-4 font-mono text-[var(--text-muted)] shrink-0">
                     {edu.period}
                   </span>
                 </div>
@@ -99,22 +101,22 @@ export function ResumePage() {
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
               Experience
             </h2>
             <div className="mt-2 space-y-4">
               {portfolio.experience.map((exp) => (
                 <div key={exp.organization}>
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
-                      {exp.role} · {exp.organization}
+                    <p className="title-4 text-[var(--text-primary)]">
+                      {exp.role}, {exp.organization}
                       {exp.badge ? ` (${exp.badge})` : ''}
                     </p>
-                    <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                    <span className="caption-4 font-mono text-[var(--text-muted)] shrink-0">
                       {exp.period}
                     </span>
                   </div>
-                  <ul className="mt-1.5 list-disc pl-5 space-y-1 text-xs text-[var(--text-secondary)]">
+                  <ul className="mt-2 list-disc pl-5 space-y-1 caption-5 text-[var(--text-secondary)]">
                     {exp.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
@@ -125,13 +127,13 @@ export function ResumePage() {
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-              Technical Skills
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
+              Technical skills
             </h2>
-            <div className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+            <div className="mt-2 space-y-1.5 caption-5 text-[var(--text-secondary)]">
               {portfolio.skills.map((group) => (
                 <p key={group.title}>
-                  <strong className="text-[var(--text-primary)]">{group.title}:</strong>{' '}
+                  <strong className="body-4 text-[var(--text-primary)]">{group.title}:</strong>{' '}
                   {group.items.join(', ')}
                 </p>
               ))}
@@ -139,37 +141,37 @@ export function ResumePage() {
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-              Selected Projects
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
+              Selected projects
             </h2>
             <div className="mt-2 space-y-3">
               {portfolio.projects.map((p) => (
                 <div key={p.id}>
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                    <p className="title-4 text-[var(--text-primary)]">
                       {p.title}{' '}
-                      <span className="font-normal text-xs text-[var(--text-muted)]">
-                        | {p.stack.slice(0, 4).join(', ')}
+                      <span className="caption-5 font-mono text-[var(--text-muted)]">
+                        {p.stack.slice(0, 4).join(', ')}
                       </span>
                     </p>
-                    <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                    <span className="caption-4 font-mono text-[var(--text-muted)] shrink-0">
                       {p.period}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">{p.solution}</p>
+                  <p className="caption-5 mt-1 text-[var(--text-secondary)]">{p.solution}</p>
                 </div>
               ))}
             </div>
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
               Leadership
             </h2>
-            <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)] list-disc pl-5">
+            <ul className="mt-2 space-y-1.5 caption-5 text-[var(--text-secondary)] list-disc pl-5">
               {portfolio.leadership.map((l) => (
                 <li key={l.role}>
-                  <strong className="text-[var(--text-primary)]">{l.role}</strong> ({l.period}) —{' '}
+                  <strong className="body-4 text-[var(--text-primary)]">{l.role}</strong> ({l.period}):{' '}
                   {l.highlights[0]}
                 </li>
               ))}
@@ -177,13 +179,13 @@ export function ResumePage() {
           </div>
 
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-              Key Certifications ({portfolio.certificates.length} total)
+            <h2 className="caption-3 font-mono text-[var(--accent-strong)]">
+              Key certifications ({portfolio.certificates.length} total)
             </h2>
-            <ul className="mt-2 grid gap-1 sm:grid-cols-2 text-xs text-[var(--text-secondary)]">
+            <ul className="mt-2 grid gap-1 sm:grid-cols-2 caption-5 text-[var(--text-secondary)]">
               {topCerts.map((c) => (
                 <li key={c.id}>
-                  <strong className="text-[var(--text-primary)]">{c.title}</strong> — {c.issuer} ({c.date})
+                  <strong className="body-4 text-[var(--text-primary)]">{c.title}</strong>, {c.issuer} ({c.date})
                 </li>
               ))}
             </ul>
