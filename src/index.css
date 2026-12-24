@@ -14,58 +14,74 @@
   --color-status-green: #4ade80;
 }
 
-/* Light mode — mirrored flat neutral layer mapped to architectural dark tokens */
+/* Light mode — Apple Spatial Glass (alabaster + cool sky/pearl light pools) */
 :root {
-  --bg-page: #ffffff;
-  --bg-surface: #f7f7f7;
-  --bg-surface-elevated: #efefef;
-  --bg-panel-hover: #e5e5e5;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --bg-drawer: rgba(255, 255, 255, 0.96);
+  --bg-page: #f5f7fa;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.86);
+  --bg-panel-hover: rgba(255, 255, 255, 0.94);
+  --bg-glass: rgba(255, 255, 255, 0.68);
+  --bg-drawer: rgba(245, 247, 250, 0.88);
 
-  --border-subtle: #e5e5e5;
-  --border-strong: #d4d4d4;
-  --border-accent: rgba(13, 148, 136, 0.48);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(13, 148, 136, 0.42);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.16), 0 4px 16px -8px rgba(15, 23, 42, 0.08);
+  --glass-shadow-hover: 0 28px 65px -24px rgba(15, 23, 42, 0.22), 0 8px 24px -10px rgba(13, 148, 136, 0.14);
+  --tilt-sheen: rgba(255, 255, 255, 0.55);
 
-  --text-primary: #0a0a0a;
-  --text-secondary: #404040;
-  --text-muted: #595959;
+  --text-primary: #0a0f1c;
+  --text-secondary: #334155;
+  --text-muted: #526074;
   --text-inverted: #ffffff;
 
   --accent: #0d9488;
   --accent-strong: #0f766e;
+  --accent-glow: rgba(13, 148, 136, 0.18);
   --highlight-green: #15803d;
 
-  --dot-color: rgba(10, 10, 10, 0.08);
-  --hero-grad-start: #000000;
-  --hero-grad-end: #666666;
+  --hero-grad-start: #0a0f1c;
+  --hero-grad-end: #475569;
+
+  --mesh-1: rgba(20, 184, 166, 0.18);
+  --mesh-2: rgba(56, 189, 248, 0.16);
+  --mesh-3: rgba(129, 140, 248, 0.12);
 }
 
-/* Dark mode — strictly limited to approved flat dark surfaces */
+/* Dark mode — Apple Spatial Glass (deep obsidian + restrained studio glow) */
 .dark {
-  --bg-page: #000000;
-  --bg-surface: #181818;
-  --bg-surface-elevated: #1f1f1f;
-  --bg-panel-hover: #272727;
-  --bg-glass: rgba(24, 24, 24, 0.82);
-  --bg-drawer: rgba(0, 0, 0, 0.95);
+  --bg-page: #05070b;
+  --bg-surface: rgba(20, 24, 34, 0.58);
+  --bg-surface-elevated: rgba(30, 36, 50, 0.68);
+  --bg-panel-hover: rgba(40, 48, 66, 0.78);
+  --bg-glass: rgba(18, 22, 32, 0.64);
+  --bg-drawer: rgba(5, 7, 11, 0.88);
 
-  --border-subtle: #272727;
-  --border-strong: #313131;
-  --border-accent: rgba(20, 184, 166, 0.48);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-accent: rgba(45, 212, 191, 0.44);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72), 0 4px 20px -10px rgba(0, 0, 0, 0.5);
+  --glass-shadow-hover: 0 32px 72px -24px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --tilt-sheen: rgba(255, 255, 255, 0.1);
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #c4c4c4;
-  --text-muted: #999999;
-  --text-inverted: #000000;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverted: #05070b;
 
-  --accent: #14b8a6;
-  --accent-strong: #2dd4bf;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-glow: rgba(45, 212, 191, 0.22);
   --highlight-green: #4ade80;
 
-  --dot-color: rgba(255, 255, 255, 0.07);
   --hero-grad-start: #ffffff;
-  --hero-grad-end: #9b9b9b;
+  --hero-grad-end: #94a3b8;
+
+  --mesh-1: rgba(20, 184, 166, 0.2);
+  --mesh-2: rgba(56, 189, 248, 0.16);
+  --mesh-3: rgba(99, 102, 241, 0.14);
 }
 
 @layer base {
@@ -86,8 +102,8 @@
     overflow-x: clip;
     line-height: 1.5;
     font-style: normal;
-    transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   section[id] {
@@ -106,25 +122,25 @@
 }
 
 /* ============================================================================
-   Named text styles (Tailwind scale steps only, no italics, max weight bold)
+   Named text styles (Tailwind scale steps, balanced optical tracking)
    ============================================================================ */
-.heading-1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.heading-1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.035em; }
 @media (min-width: 640px) {
-  .heading-1 { font-size: 3.75rem; line-height: 1; }
+  .heading-1 { font-size: 3.75rem; line-height: 1.02; }
 }
-.heading-2 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.025em; }
+.heading-2 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; }
 @media (min-width: 640px) {
-  .heading-2 { font-size: 3rem; line-height: 1; }
+  .heading-2 { font-size: 3rem; line-height: 1.06; }
 }
-.heading-3 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.heading-3 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
 @media (min-width: 640px) {
   .heading-3 { font-size: 2.25rem; line-height: 2.5rem; }
 }
-.heading-4 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.015em; }
+.heading-4 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.02em; }
 @media (min-width: 640px) {
   .heading-4 { font-size: 1.875rem; line-height: 2.25rem; }
 }
-.heading-5 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+.heading-5 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
 @media (min-width: 640px) {
   .heading-5 { font-size: 1.5rem; line-height: 2rem; }
 }
@@ -141,10 +157,10 @@
 
 .body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
 .body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.body-3 { font-size: 1rem; line-height: 1.6rem; font-weight: 400; }
 .body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
 .body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.body-6 { font-size: 0.875rem; line-height: 1.45rem; font-weight: 400; }
 
 .button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
 .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
@@ -152,60 +168,96 @@
 .button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
 
 .caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.caption-2 { font-size: 0.875rem; line-height: 1.35rem; font-weight: 400; }
 .caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
 .caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 .caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
 
-/* The single allowed gradient: hero heading text ONLY */
 .hero-gradient-text {
-  background-image: linear-gradient(90deg, var(--hero-grad-start) 0%, var(--hero-grad-end) 100%);
+  background-image: linear-gradient(105deg, var(--hero-grad-start) 0%, var(--hero-grad-start) 35%, var(--hero-grad-end) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
-/* Flat architectural cards — full-around borders only, never single-side */
+/* ============================================================================
+   Spatial Glass Surfaces (frosted depth + specular inner rim + ambient shadow)
+   ============================================================================ */
 .surface-card {
   background-color: var(--bg-surface);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
   transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-card:hover {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover);
 }
 
 .surface-elevated {
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
 }
 
 .glass-nav {
   background-color: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--glass-highlight),
+    0 18px 40px -16px rgba(0, 0, 0, 0.45);
 }
 
 .drawer-surface {
   background-color: var(--bg-drawer);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
 }
 
-/* Subtle flat architectural hairline grid (zero gradients, zero JS loop) */
-.architectural-dots {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Pure CSS ambient spatial light field — GPU composited, 0% idle JS CPU */
+.spatial-field {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(62% 52% at 18% 12%, var(--mesh-1) 0%, transparent 65%),
+    radial-gradient(54% 48% at 86% 18%, var(--mesh-2) 0%, transparent 62%),
+    radial-gradient(60% 50% at 52% 88%, var(--mesh-3) 0%, transparent 68%);
 }
 
-/* Visible accessible focus ring (3:1+ contrast) */
+@keyframes spatialBreathe {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -18px, 0) scale(1.04); }
+}
+
+.spatial-orb {
+  will-change: transform;
+  animation: spatialBreathe 14s ease-in-out infinite alternate;
+}
+
+/* Subtle glossy specular rim on primary pill CTA */
+.spatial-cta {
+  background-color: var(--accent);
+  color: #041010;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 28px -10px var(--accent-glow);
+}
+.spatial-cta:hover {
+  background-color: var(--accent-strong);
+}
+
+/* Visible accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Consistent animated link underline (transform only, B7 curve) */
+/* Consistent animated link underline (transform only) */
 .link-underline {
   position: relative;
 }
@@ -227,24 +279,34 @@
   transform: scaleX(1);
 }
 
-/* Weighted button press micro interaction (B7 curve, transform + color only) */
+/* Weighted button press micro interaction */
 .btn-press {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
     color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-press:active {
-  transform: scale(0.98) translateY(1px);
+  transform: scale(0.97) translateY(1px);
 }
 
-/* Smooth GPU 3D tilt container (no layout thrashing) */
+/* Subtle dark scrollbar for command snippets */
+.cmd-scroll {
+  scrollbar-width: none;
+}
+.cmd-scroll::-webkit-scrollbar {
+  height: 0;
+}
+
+/* Smooth GPU 3D spatial tilt container */
 .tilt-card {
   will-change: transform;
   transform-style: preserve-3d;
   transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Skip to content link */
@@ -253,17 +315,17 @@
   left: -9999px;
   top: 16px;
   z-index: 100;
-  padding: 8px 12px;
+  padding: 8px 14px;
   background-color: var(--accent);
-  color: #000000;
+  color: #041010;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 9999px;
 }
 .skip-link:focus {
   left: 16px;
 }
 
-/* Typing caret blink (opacity only) */
+/* Typing caret blink */
 @keyframes caretBlink {
   0%, 48% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -277,7 +339,8 @@
   html {
     scroll-behavior: auto;
   }
-  .caret-blink {
+  .caret-blink,
+  .spatial-orb {
     animation: none !important;
   }
   .btn-press,
@@ -297,7 +360,7 @@
   }
   html, body {
     background: #ffffff !important;
-    color: #0a0a0a !important;
+    color: #0a0f1c !important;
     font-size: 10pt;
     line-height: 1.45;
   }
@@ -311,10 +374,11 @@
     margin: 0 !important;
     max-width: 100% !important;
     background: #ffffff !important;
-    color: #0a0a0a !important;
+    color: #0a0f1c !important;
+    backdrop-filter: none !important;
   }
   a {
-    color: #0a0a0a !important;
+    color: #0a0f1c !important;
     text-decoration: none !important;
   }
 }

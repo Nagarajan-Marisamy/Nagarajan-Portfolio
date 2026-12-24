@@ -46,7 +46,7 @@ export function CertificationsSection({ asSection = false }: CertificationsSecti
 
             <Link
               to="/certificates"
-              className="btn-press button-sm inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--text-primary)] hover:border-[var(--border-accent)] sm:self-auto"
+              className="surface-card btn-press button-sm inline-flex min-h-[44px] items-center gap-2 self-start rounded-full px-5 py-2 text-[var(--text-primary)] hover:border-[var(--border-accent)] sm:self-auto"
             >
               <span>View all {portfolio.certificates.length} certificates</span>
               <ArrowRight className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />

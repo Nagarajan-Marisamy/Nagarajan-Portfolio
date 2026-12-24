@@ -121,7 +121,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                   <MagneticButton>
                     <a
                       href={`mailto:${portfolio.contact.email}`}
-                      className="btn-press button-md inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
+                      className="spatial-cta btn-press button-md inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2"
                     >
                       <EnvelopeSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
                       <span>Email directly</span>
@@ -275,7 +275,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="btn-press button-md inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)] disabled:opacity-60 cursor-pointer"
+                  className="spatial-cta btn-press button-md inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 disabled:opacity-60 cursor-pointer"
                 >
                   <PaperPlaneRight className="h-4 w-4" weight="regular" aria-hidden="true" />
                   <span>{status === 'submitting' ? 'Sending message' : 'Send message'}</span>

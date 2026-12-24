@@ -165,7 +165,7 @@ function ProjectCard({
                       className="h-full w-full rounded-lg object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                     />
                   </div>
-                  <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 text-[var(--text-primary)]">
+                  <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0a0f1c]/80 px-2.5 py-1 text-[#f8fafc] backdrop-blur-md">
                     <MagnifyingGlassPlus className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
                     Zoom
                   </span>
@@ -211,8 +211,8 @@ function ProjectCard({
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#000000] px-3 py-2 font-mono caption-5 text-[#c4c4c4]">
-              <div className="min-w-0 overflow-x-auto whitespace-nowrap">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[#05070b]/90 px-3 py-2.5 font-mono caption-5 text-[#cbd5e1]">
+              <div className="cmd-scroll min-w-0 overflow-x-auto whitespace-nowrap">
                 <span className="text-[var(--accent)] select-none">$ </span>
                 <span>{project.codeSnippet}</span>
               </div>

@@ -34,7 +34,7 @@ export function ResumePage() {
             <a
               href={portfolio.meta.resumePdfUrl}
               download="Nagarajan-M-Resume.pdf"
-              className="btn-press button-sm inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--accent)] px-3 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
+              className="spatial-cta btn-press button-sm inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2"
             >
               <DownloadSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
               <span>Download PDF</span>

@@ -8,20 +8,21 @@ interface TiltCardProps {
 }
 
 /**
- * Silky rAF throttled GPU 3D perspective tilt card.
- * Updates DOM transform directly with zero React re-renders per mouse move.
+ * Silky rAF throttled GPU 3D spatial tilt card with cursor specular glass sheen.
+ * Updates DOM transform and sheen position directly with zero React re-renders.
  * Automatically disabled on touch devices and prefers-reduced-motion.
  */
 export function TiltCard({
   children,
   className = '',
-  maxTilt = 4,
+  maxTilt = 4.5,
   disabled = false,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const sheenRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
-  const targetRef = useRef({ rx: 0, ry: 0 });
-  const currentRef = useRef({ rx: 0, ry: 0 });
+  const targetRef = useRef({ rx: 0, ry: 0, x: 50, y: 50, active: 0 });
+  const currentRef = useRef({ rx: 0, ry: 0, active: 0 });
 
   const isDisabled =
     disabled ||
@@ -44,17 +45,22 @@ export function TiltCard({
 
     const cur = currentRef.current;
     const tgt = targetRef.current;
-    cur.rx += (tgt.rx - cur.rx) * 0.16;
-    cur.ry += (tgt.ry - cur.ry) * 0.16;
+    cur.rx += (tgt.rx - cur.rx) * 0.14;
+    cur.ry += (tgt.ry - cur.ry) * 0.14;
+    cur.active += (tgt.active - cur.active) * 0.14;
 
-    const settled = Math.abs(tgt.rx - cur.rx) < 0.02 && Math.abs(tgt.ry - cur.ry) < 0.02;
-    if (settled && tgt.rx === 0 && tgt.ry === 0) {
-      el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)';
-      rafRef.current = 0;
-      return;
+    el.style.transform = `perspective(1200px) rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) translateZ(0)`;
+
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = cur.active.toFixed(3);
+      sheenRef.current.style.background = `radial-gradient(420px circle at ${tgt.x.toFixed(1)}% ${tgt.y.toFixed(1)}%, var(--tilt-sheen), transparent 60%)`;
     }
 
-    el.style.transform = `perspective(1000px) rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg) translateZ(0)`;
+    const settled =
+      Math.abs(tgt.rx - cur.rx) < 0.02 &&
+      Math.abs(tgt.ry - cur.ry) < 0.02 &&
+      Math.abs(tgt.active - cur.active) < 0.01;
+
     rafRef.current = settled ? 0 : requestAnimationFrame(animate);
   };
 
@@ -65,12 +71,16 @@ export function TiltCard({
     const py = (e.clientY - rect.top) / rect.height;
     targetRef.current.ry = (px - 0.5) * maxTilt * 2;
     targetRef.current.rx = (0.5 - py) * maxTilt * 2;
+    targetRef.current.x = px * 100;
+    targetRef.current.y = py * 100;
+    targetRef.current.active = 1;
     if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
   };
 
   const handleLeave = () => {
     targetRef.current.rx = 0;
     targetRef.current.ry = 0;
+    targetRef.current.active = 0;
     if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
   };
 
@@ -82,6 +92,14 @@ export function TiltCard({
       className={`tilt-card relative overflow-hidden ${className}`}
     >
       {children}
+      {!isDisabled && (
+        <div
+          ref={sheenRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit]"
+          style={{ opacity: 0 }}
+        />
+      )}
     </div>
   );
 }

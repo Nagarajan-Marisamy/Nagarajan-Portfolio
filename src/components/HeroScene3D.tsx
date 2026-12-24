@@ -7,18 +7,20 @@ interface ShieldSceneProps {
   isDark: boolean;
 }
 
-const PARTICLE_COUNT = 140;
-const MAX_TILT = 0.2;
+const PARTICLE_COUNT = 130;
+const MAX_TILT = 0.22;
 
 /**
- * Lightweight, architectural 3D geometric shield + faceted core.
- * Pure low-poly primitives, no shadows, no postprocessing, zero texture fetches.
+ * Apple style 3D Spatial Glass centerpiece.
+ * Translucent beveled shield, faceted glass core, precision specular rings,
+ * and three orbiting crystal satellites — lightweight primitives, zero HDR downloads.
  */
-function ArchitecturalCore({ isDark }: ShieldSceneProps) {
+function SpatialGlassCore({ isDark }: ShieldSceneProps) {
   const outerRef = useRef<THREE.Group>(null);
-  const innerRef = useRef<THREE.Mesh>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
+  const satGroupRef = useRef<THREE.Group>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -32,20 +34,23 @@ function ArchitecturalCore({ isDark }: ShieldSceneProps) {
 
   const shieldGeo = useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(0, 1.42);
-    shape.lineTo(1.1, 0.96);
-    shape.lineTo(0.98, -0.2);
-    shape.lineTo(0.48, -1.04);
-    shape.lineTo(0, -1.38);
-    shape.lineTo(-0.48, -1.04);
-    shape.lineTo(-0.98, -0.2);
-    shape.lineTo(-1.1, 0.96);
+    shape.moveTo(0, 1.38);
+    shape.lineTo(1.06, 0.94);
+    shape.lineTo(0.95, -0.18);
+    shape.lineTo(0.46, -1.0);
+    shape.lineTo(0, -1.34);
+    shape.lineTo(-0.46, -1.0);
+    shape.lineTo(-0.95, -0.18);
+    shape.lineTo(-1.06, 0.94);
     shape.closePath();
 
     const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.24,
-      bevelEnabled: false,
-      curveSegments: 1,
+      depth: 0.26,
+      bevelEnabled: true,
+      bevelThickness: 0.08,
+      bevelSize: 0.06,
+      bevelSegments: 2,
+      curveSegments: 2,
     });
     geo.center();
     return geo;
@@ -56,7 +61,7 @@ function ArchitecturalCore({ isDark }: ShieldSceneProps) {
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / PARTICLE_COUNT);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const radius = 2.05 + ((i * 23) % 100) / 160;
+      const radius = 2.08 + ((i * 31) % 100) / 145;
       arr[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
       arr[i * 3 + 1] = radius * Math.cos(phi);
       arr[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
@@ -72,78 +77,123 @@ function ArchitecturalCore({ isDark }: ShieldSceneProps) {
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
-    const lerp = Math.min(1, delta * 3.8);
+    const lerp = Math.min(1, delta * 3.5);
 
     if (outerRef.current) {
-      const targetRotY = t * 0.14 + pointerRef.current.x * MAX_TILT * 2.1;
-      const targetRotX = pointerRef.current.y * MAX_TILT * 1.3;
+      const targetRotY = t * 0.16 + pointerRef.current.x * MAX_TILT * 2.2;
+      const targetRotX = pointerRef.current.y * MAX_TILT * 1.4;
       outerRef.current.rotation.y += (targetRotY - outerRef.current.rotation.y) * lerp;
       outerRef.current.rotation.x += (targetRotX - outerRef.current.rotation.x) * lerp;
     }
 
-    if (innerRef.current) {
-      innerRef.current.rotation.x = t * 0.22;
-      innerRef.current.rotation.y = -t * 0.3;
+    if (coreRef.current) {
+      coreRef.current.rotation.x = t * 0.26;
+      coreRef.current.rotation.y = -t * 0.34;
     }
 
     if (ringARef.current) {
-      ringARef.current.rotation.z = t * 0.18;
+      ringARef.current.rotation.z = t * 0.2;
     }
 
     if (ringBRef.current) {
-      ringBRef.current.rotation.z = -t * 0.12;
+      ringBRef.current.rotation.z = -t * 0.14;
+    }
+
+    if (satGroupRef.current) {
+      satGroupRef.current.rotation.y = t * 0.28;
+      satGroupRef.current.rotation.x = Math.sin(t * 0.25) * 0.18;
     }
   });
 
-  const bodyColor = isDark ? '#181818' : '#efefef';
-  const wireColor = isDark ? '#2dd4bf' : '#0f766e';
-  const accentColor = isDark ? '#14b8a6' : '#0d9488';
-  const subtleRing = isDark ? '#313131' : '#d4d4d4';
+  const glassTint = isDark ? '#99f6e4' : '#0f766e';
+  const bodyColor = isDark ? '#1e293b' : '#e2e8f0';
+  const accentColor = isDark ? '#2dd4bf' : '#0d9488';
+  const rimBlue = isDark ? '#38bdf8' : '#0284c7';
+  const ringMetallic = isDark ? '#e2e8f0' : '#475569';
 
   return (
     <>
-      <ambientLight intensity={isDark ? 0.9 : 1.15} />
-      <directionalLight position={[5, 5, 6]} intensity={isDark ? 1.4 : 0.95} color={wireColor} />
-      <directionalLight position={[-5, -3, 3]} intensity={0.45} color={isDark ? '#f5f5f5' : '#0a0a0a'} />
+      <ambientLight intensity={isDark ? 0.85 : 1.15} />
+      <directionalLight position={[5, 6, 6]} intensity={isDark ? 1.8 : 1.2} color="#ffffff" />
+      <directionalLight position={[-5, 2, 4]} intensity={isDark ? 1.3 : 0.9} color={accentColor} />
+      <directionalLight position={[3, -5, -2]} intensity={isDark ? 0.9 : 0.6} color={rimBlue} />
 
-      <Float speed={1.5} rotationIntensity={0.08} floatIntensity={0.18}>
+      <Float speed={1.6} rotationIntensity={0.09} floatIntensity={0.22}>
         <group ref={outerRef} scale={1.06}>
+          {/* Sculpted translucent glass shield */}
           <mesh geometry={shieldGeo}>
-            <meshLambertMaterial
+            <meshPhongMaterial
               color={bodyColor}
+              emissive={isDark ? '#0f766e' : '#ccfbf1'}
+              emissiveIntensity={isDark ? 0.16 : 0.08}
+              specular="#ffffff"
+              shininess={110}
               transparent
-              opacity={isDark ? 0.62 : 0.54}
+              opacity={isDark ? 0.42 : 0.36}
             />
           </mesh>
 
-          <mesh geometry={shieldGeo} scale={1.025}>
+          {/* Subtle glass wireframe rim */}
+          <mesh geometry={shieldGeo} scale={1.02}>
             <meshBasicMaterial
-              color={wireColor}
+              color={glassTint}
               wireframe
               transparent
-              opacity={isDark ? 0.34 : 0.28}
+              opacity={isDark ? 0.24 : 0.22}
             />
           </mesh>
 
-          <mesh ref={innerRef} scale={0.62}>
+          {/* Inner rotating glass crystal */}
+          <mesh ref={coreRef} scale={0.62}>
             <icosahedronGeometry args={[1, 0]} />
-            <meshBasicMaterial
+            <meshPhongMaterial
               color={accentColor}
-              wireframe
+              specular="#ffffff"
+              shininess={140}
               transparent
-              opacity={isDark ? 0.5 : 0.4}
+              opacity={isDark ? 0.48 : 0.38}
             />
           </mesh>
 
-          <mesh ref={ringARef} rotation={[Math.PI * 0.42, 0.26, 0]}>
-            <torusGeometry args={[1.76, 0.012, 5, 48]} />
-            <meshBasicMaterial color={accentColor} transparent opacity={0.55} />
+          {/* Primary metallic specular orbit ring */}
+          <mesh ref={ringARef} rotation={[Math.PI * 0.4, 0.28, 0]}>
+            <torusGeometry args={[1.76, 0.018, 8, 64]} />
+            <meshPhongMaterial
+              color={accentColor}
+              specular="#ffffff"
+              shininess={120}
+              transparent
+              opacity={0.72}
+            />
           </mesh>
 
-          <mesh ref={ringBRef} rotation={[-Math.PI * 0.34, -0.34, 0.2]}>
-            <torusGeometry args={[2.05, 0.01, 5, 48]} />
-            <meshBasicMaterial color={subtleRing} transparent opacity={0.8} />
+          {/* Secondary hairline brushed ring */}
+          <mesh ref={ringBRef} rotation={[-Math.PI * 0.35, -0.32, 0.2]}>
+            <torusGeometry args={[2.06, 0.012, 8, 64]} />
+            <meshPhongMaterial
+              color={ringMetallic}
+              specular="#ffffff"
+              shininess={90}
+              transparent
+              opacity={isDark ? 0.48 : 0.38}
+            />
           </mesh>
+
+          {/* Three orbiting spatial glass satellites */}
+          <group ref={satGroupRef}>
+            <mesh position={[1.78, 0.42, 0.35]}>
+              <octahedronGeometry args={[0.11, 0]} />
+              <meshPhongMaterial color={glassTint} specular="#ffffff" shininess={140} transparent opacity={0.85} />
+            </mesh>
+            <mesh position={[-1.65, -0.58, 0.55]}>
+              <octahedronGeometry args={[0.09, 0]} />
+              <meshPhongMaterial color={rimBlue} specular="#ffffff" shininess={140} transparent opacity={0.8} />
+            </mesh>
+            <mesh position={[0.32, 1.82, -0.45]}>
+              <octahedronGeometry args={[0.08, 0]} />
+              <meshPhongMaterial color="#ffffff" specular="#ffffff" shininess={160} transparent opacity={0.75} />
+            </mesh>
+          </group>
         </group>
       </Float>
 
@@ -156,10 +206,10 @@ function ArchitecturalCore({ isDark }: ShieldSceneProps) {
         </bufferGeometry>
         <pointsMaterial
           color={accentColor}
-          size={0.036}
+          size={0.038}
           sizeAttenuation
           transparent
-          opacity={isDark ? 0.58 : 0.42}
+          opacity={isDark ? 0.6 : 0.42}
           depthWrite={false}
         />
       </points>
@@ -177,7 +227,7 @@ export default function HeroScene3D({ isDark, active }: HeroScene3DProps) {
     <Canvas
       dpr={[1, 1.5]}
       frameloop={active ? 'always' : 'never'}
-      camera={{ position: [0, 0, 5.1], fov: 42 }}
+      camera={{ position: [0, 0, 5.2], fov: 42 }}
       gl={{
         antialias: true,
         alpha: true,
@@ -186,7 +236,7 @@ export default function HeroScene3D({ isDark, active }: HeroScene3DProps) {
       }}
       style={{ width: '100%', height: '100%' }}
     >
-      <ArchitecturalCore isDark={isDark} />
+      <SpatialGlassCore isDark={isDark} />
     </Canvas>
   );
 }

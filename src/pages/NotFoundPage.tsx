@@ -19,7 +19,7 @@ export function NotFoundPage() {
         </p>
         <Link
           to="/"
-          className="btn-press button-sm mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
+          className="spatial-cta btn-press button-sm mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2"
         >
           <ArrowLeft className="h-4 w-4" weight="regular" aria-hidden="true" />
           <span>Return home</span>

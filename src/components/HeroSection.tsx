@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   DownloadSimple,
@@ -7,6 +8,7 @@ import {
   GithubLogo,
   LinkedinLogo,
   MapPin,
+  ShieldCheck,
 } from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 import { useDeviceCapability } from '../hooks/useDeviceCapability';
@@ -23,9 +25,19 @@ interface HeroSectionProps {
 
 export function HeroSection({ isDark }: HeroSectionProps) {
   const { canUse3D } = useDeviceCapability();
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [mount3D, setMount3D] = useState(false);
+
+  // Smooth scroll linked spatial depth parallax (GPU transform only)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -38]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -38,7 +50,6 @@ export function HeroSection({ isDark }: HeroSectionProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Defer lazy WebGL chunk until interaction or brief idle so initial paint stays instant
   useEffect(() => {
     if (!canUse3D) {
       setMount3D(false);
@@ -51,7 +62,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
       setMount3D(true);
       cleanup();
     };
-    const timer = window.setTimeout(activate, 1800);
+    const timer = window.setTimeout(activate, 1600);
     const cleanup = () => {
       window.clearTimeout(timer);
       window.removeEventListener('pointermove', activate);
@@ -66,21 +77,27 @@ export function HeroSection({ isDark }: HeroSectionProps) {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center pt-28 pb-16 sm:pt-32 sm:pb-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Single clear value proposition & primary action */}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Clean Apple style hierarchy */}
           <div className="min-w-0 lg:col-span-7 space-y-6">
             <div className="space-y-4">
+              <div className="surface-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 caption-4 text-[var(--text-secondary)]">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--highlight-green)]" />
+                <span>{portfolio.meta.availabilityLabel}</span>
+              </div>
+
               <h1 className="heading-1 hero-gradient-text max-w-[680px]">
                 Securing software
                 <br />
                 from silicon to cloud
               </h1>
 
-              <p className="body-3 max-w-[680px] text-[var(--text-secondary)]">
+              <p className="body-3 max-w-[600px] text-[var(--text-secondary)]">
                 I am {portfolio.meta.name}, a B.Tech IT student and Nexavanta cofounder
                 moving from electronics into cybersecurity, Python systems, and cloud engineering.
               </p>
@@ -100,7 +117,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
               <MagneticButton>
                 <Link
                   to="/projects"
-                  className="btn-press button-md inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-[#000000] hover:bg-[var(--accent-strong)]"
+                  className="spatial-cta btn-press button-md inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 py-2.5"
                 >
                   <span>Explore projects</span>
                   <ArrowRight className="h-4 w-4" weight="regular" aria-hidden="true" />
@@ -110,14 +127,14 @@ export function HeroSection({ isDark }: HeroSectionProps) {
               <a
                 href={portfolio.meta.resumePdfUrl}
                 download="Nagarajan-M-Resume.pdf"
-                className="btn-press button-sm link-underline inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="surface-card btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 py-2.5 text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               >
-                <DownloadSimple className="h-4 w-4" weight="regular" aria-hidden="true" />
+                <DownloadSimple className="h-4 w-4 text-[var(--accent)]" weight="regular" aria-hidden="true" />
                 <span>Download resume</span>
               </a>
             </div>
 
-            {/* Proof strip directly under primary CTA */}
+            {/* Layered frosted glass proof strip */}
             <dl
               aria-label="Key highlights"
               className="grid max-w-xl grid-cols-1 gap-3 pt-4 sm:grid-cols-3"
@@ -125,7 +142,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
               {portfolio.heroProof.map((item) => (
                 <div
                   key={item.value}
-                  className="surface-card rounded-xl px-4 py-3"
+                  className="surface-card rounded-2xl px-4 py-3.5"
                 >
                   <dt className="title-4 font-mono text-[var(--text-primary)]">
                     {item.value}
@@ -170,10 +187,14 @@ export function HeroSection({ isDark }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right: 3D architectural centerpiece framing LCP portrait (nested radii: 24px - 16px = 8px) */}
-          <div ref={stageRef} className="min-w-0 lg:col-span-5">
-            <div className="surface-card relative mx-auto flex aspect-[4/4.2] w-full max-w-[440px] items-center justify-center rounded-3xl p-4">
-              <div className="pointer-events-none absolute inset-4 overflow-hidden rounded-lg">
+          {/* Right: Floating 3D Spatial Glass stage with scroll parallax */}
+          <motion.div
+            ref={stageRef}
+            className="min-w-0 lg:col-span-5"
+            style={prefersReduced ? undefined : { y: stageY, scale: stageScale }}
+          >
+            <div className="surface-card relative mx-auto flex aspect-[4/4.3] w-full max-w-[440px] items-center justify-center rounded-3xl p-4">
+              <div className="pointer-events-none absolute inset-3 overflow-hidden rounded-2xl">
                 {canUse3D && mount3D ? (
                   <HeroSceneBoundary fallback={<HeroPoster isDark={isDark} />}>
                     <Suspense fallback={<HeroPoster isDark={isDark} />}>
@@ -185,8 +206,14 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 )}
               </div>
 
+              {/* Floating frosted credential chip */}
+              <div className="surface-elevated absolute right-4 top-4 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 backdrop-blur-md">
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" weight="regular" aria-hidden="true" />
+                <span className="caption-4 font-mono text-[var(--text-primary)]">ISO/IEC 27701</span>
+              </div>
+
               <div className="relative z-10 flex flex-col items-center">
-                <div className="h-52 w-52 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] sm:h-60 sm:w-60 lg:h-64 lg:w-64">
+                <div className="h-52 w-52 overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-surface-elevated)] shadow-2xl sm:h-60 sm:w-60 lg:h-64 lg:w-64">
                   <img
                     src={portfolio.meta.photo.src}
                     alt={portfolio.meta.photo.alt}
@@ -198,7 +225,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-center">
+                <div className="surface-elevated mt-4 rounded-2xl px-5 py-2.5 text-center backdrop-blur-md">
                   <p className="title-5 text-[var(--text-primary)]">
                     B.Tech IT, KPRIET
                   </p>
@@ -208,7 +235,7 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

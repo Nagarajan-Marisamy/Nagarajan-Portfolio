@@ -94,7 +94,7 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
                     <motion.span
                       layoutId="active-nav-pill"
                       transition={{ duration: 0.45, ease: BASE_EASE }}
-                      className="absolute inset-0 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-strong)]"
+                      className="surface-elevated absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
