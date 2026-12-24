@@ -16,6 +16,11 @@ import { Reveal } from './Reveal';
 type FormStatus = 'idle' | 'submitting' | 'sent' | 'mailto' | 'error';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SUBMIT_COOLDOWN_MS = 10_000;
+
+function stripControlChars(value: string): string {
+  return value.replace(/[\r\n\t\0-\x1F\x7F]+/g, ' ').trim();
+}
 
 interface ContactSectionProps {
   asSection?: boolean;
@@ -26,6 +31,8 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSentAt, setLastSentAt] = useState(0);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const HeadingTag = asSection ? 'h2' : 'h1';
@@ -44,9 +51,22 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
     e.preventDefault();
     setErrorMsg('');
 
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanMessage = message.trim();
+    // Silent drop for automated spam bots that fill hidden honeypot fields
+    if (honeypot.trim()) {
+      setStatus('sent');
+      return;
+    }
+
+    const now = Date.now();
+    if (lastSentAt && now - lastSentAt < SUBMIT_COOLDOWN_MS) {
+      setStatus('error');
+      setErrorMsg('Wait a few seconds before sending another message.');
+      return;
+    }
+
+    const cleanName = stripControlChars(name).slice(0, 100);
+    const cleanEmail = stripControlChars(email).slice(0, 150);
+    const cleanMessage = message.trim().slice(0, 2000);
 
     if (!cleanName || !cleanEmail || !cleanMessage) {
       setStatus('error');
@@ -68,6 +88,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
         `${cleanMessage}\n\n${cleanName}\nReply to: ${cleanEmail}`
       );
       window.location.href = `mailto:${portfolio.contact.email}?subject=${subject}&body=${body}`;
+      setLastSentAt(now);
       setStatus('mailto');
       return;
     }
@@ -80,6 +101,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
         body: JSON.stringify({ name: cleanName, email: cleanEmail, message: cleanMessage }),
       });
       if (!res.ok) throw new Error('Request failed');
+      setLastSentAt(Date.now());
       setStatus('sent');
       setName('');
       setEmail('');
@@ -224,6 +246,19 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                   </p>
                 </div>
 
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="space-y-2">
                   <label htmlFor="contact-name" className="title-5 block text-[var(--text-secondary)]">
                     Name
@@ -233,6 +268,8 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     name="name"
                     type="text"
                     required
+                    maxLength={100}
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name or company"
@@ -249,6 +286,8 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     name="email"
                     type="email"
                     required
+                    maxLength={150}
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
@@ -264,6 +303,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     id="contact-message"
                     name="message"
                     required
+                    maxLength={2000}
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
