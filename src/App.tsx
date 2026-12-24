@@ -18,7 +18,7 @@ const CertificatesPage = lazy(routeLoaders.certificates);
 const ResumePage = lazy(routeLoaders.resume);
 const NotFoundPage = lazy(routeLoaders.notFound);
 
-const SITE_ORIGIN = 'https://nagarajanm-portfolio.vercel.app';
+const SITE_ORIGIN = 'https://nagarajan.nexavanta.me';
 const BASE_EASE = [0.22, 1, 0.36, 1] as const;
 
 function RouteLoader() {
