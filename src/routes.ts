@@ -1,8 +1,11 @@
+import { portfolio } from './data/portfolio';
+
 export const DEFAULT_TITLE = 'Nagarajan M — Cybersecurity, Python & Cloud Portfolio';
 
 export const routeLoaders = {
   experience: () => import('./pages/ExperiencePage'),
   certificates: () => import('./pages/CertificatesPage'),
+  projectDetail: () => import('./pages/ProjectDetailPage'),
   resume: () => import('./pages/ResumePage'),
   notFound: () => import('./pages/NotFoundPage'),
 };
@@ -18,7 +21,9 @@ const pathToLoader: Record<string, () => Promise<unknown>> = {
 
 export function prefetchRoute(path: string): void {
   if (prefetched.has(path)) return;
-  const loader = pathToLoader[path];
+  const loader = path.startsWith('/projects/')
+    ? routeLoaders.projectDetail
+    : pathToLoader[path];
   if (!loader) return;
   prefetched.add(path);
   loader().catch(() => {
@@ -27,6 +32,12 @@ export function prefetchRoute(path: string): void {
 }
 
 export function getRouteTitle(pathname: string, certificateCount: number): string {
+  if (pathname.startsWith('/projects/')) {
+    const slug = pathname.replace('/projects/', '').replace(/\/$/, '');
+    const match = portfolio.projects.find((p) => p.id === slug);
+    return match ? `${match.title} — Nagarajan M` : 'Project Not Found — Nagarajan M';
+  }
+
   switch (pathname) {
     case '/':
       return DEFAULT_TITLE;

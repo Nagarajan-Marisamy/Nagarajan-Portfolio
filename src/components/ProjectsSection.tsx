@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   ArrowSquareOut,
   Check,
   Copy,
@@ -10,14 +12,15 @@ import {
 } from '@phosphor-icons/react';
 import { portfolio, type ProjectItem } from '../data/portfolio';
 import { Lightbox, type LightboxImage } from './Lightbox';
+import { ProjectArchitecture } from './ProjectArchitecture';
 import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
 
 const PROJECT_ACCENTS = [
-  { text: 'text-[#0e7490]', dot: 'bg-[#0891b2]', border: 'hover:border-[#0891b2]/50', badge: 'border-[#0891b2]/30 text-[#0e7490]' },
-  { text: 'text-[#6d28d9]', dot: 'bg-[#7c3aed]', border: 'hover:border-[#7c3aed]/50', badge: 'border-[#7c3aed]/30 text-[#6d28d9]' },
-  { text: 'text-[#be123c]', dot: 'bg-[#e11d48]', border: 'hover:border-[#e11d48]/50', badge: 'border-[#e11d48]/30 text-[#be123c]' },
-  { text: 'text-[#b45309]', dot: 'bg-[#d97706]', border: 'hover:border-[#d97706]/50', badge: 'border-[#d97706]/30 text-[#b45309]' },
+  { text: 'text-[#0e7490]', dot: 'bg-[#0891b2]', border: 'hover:border-[#0891b2]/50', badge: 'border-[#0891b2]/30 text-[#0e7490]', archBg: 'bg-[#06b6d4]/10' },
+  { text: 'text-[#6d28d9]', dot: 'bg-[#7c3aed]', border: 'hover:border-[#7c3aed]/50', badge: 'border-[#7c3aed]/30 text-[#6d28d9]', archBg: 'bg-[#7c3aed]/10' },
+  { text: 'text-[#be123c]', dot: 'bg-[#e11d48]', border: 'hover:border-[#e11d48]/50', badge: 'border-[#e11d48]/30 text-[#be123c]', archBg: 'bg-[#f43f5e]/10' },
+  { text: 'text-[#b45309]', dot: 'bg-[#d97706]', border: 'hover:border-[#d97706]/50', badge: 'border-[#d97706]/30 text-[#b45309]', archBg: 'bg-[#f59e0b]/10' },
 ];
 
 function ProjectCard({
@@ -81,7 +84,12 @@ function ProjectCard({
               </div>
 
               <h3 className="heading-4 mt-2 text-[var(--text-primary)]">
-                {project.title}
+                <Link
+                  to={`/projects/${project.id}`}
+                  className="hover:opacity-80 transition-opacity"
+                >
+                  {project.title}
+                </Link>
               </h3>
               <p className="title-4 mt-1 text-[var(--text-muted)]">
                 {project.subtitle}
@@ -123,19 +131,39 @@ function ProjectCard({
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-5">
+                <ProjectArchitecture
+                  steps={project.architecture}
+                  accentText={accent.text}
+                  accentBorder={accent.badge.split(' ')[0]}
+                  accentBg={accent.archBg}
+                  variant="compact"
+                />
+              </div>
             </div>
 
             <div className="space-y-4">
-              <ul className="flex flex-wrap gap-2" aria-label={`${project.title} tech stack`}>
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className={`caption-4 rounded-full border bg-[var(--bg-surface-elevated)] px-3 py-1 font-mono ${accent.badge}`}
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <ul className="flex flex-wrap gap-2" aria-label={`${project.title} tech stack`}>
+                  {project.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className={`caption-4 rounded-full border bg-[var(--bg-surface-elevated)] px-3 py-1 font-mono ${accent.badge}`}
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  to={`/projects/${project.id}`}
+                  className={`btn-press button-xsm inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border bg-[var(--bg-surface-elevated)] px-3.5 py-1.5 ${accent.badge}`}
+                >
+                  <span>Case study</span>
+                  <ArrowRight className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
+                </Link>
+              </div>
 
               <p className="caption-2 flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-4 py-3 text-[var(--text-secondary)]">
                 <Lightbulb

@@ -15,6 +15,7 @@ import { getRouteTitle, routeLoaders } from './routes';
 
 const ExperiencePage = lazy(routeLoaders.experience);
 const CertificatesPage = lazy(routeLoaders.certificates);
+const ProjectDetailPage = lazy(routeLoaders.projectDetail);
 const ResumePage = lazy(routeLoaders.resume);
 const NotFoundPage = lazy(routeLoaders.notFound);
 
@@ -76,6 +77,7 @@ export default function App() {
                   <Route path="/about" element={<AboutSection />} />
                   <Route path="/skills" element={<SkillsSection />} />
                   <Route path="/projects" element={<ProjectsSection />} />
+                  <Route path="/projects/:id" element={<ProjectDetailPage />} />
                   <Route path="/experience" element={<ExperiencePage />} />
                   <Route path="/leadership" element={<ExperiencePage />} />
                   <Route path="/certifications" element={<CertificationsSection />} />

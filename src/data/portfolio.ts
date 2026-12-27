@@ -45,6 +45,21 @@ export interface ProjectScreenshot {
   height: number;
 }
 
+export interface ArchitectureStep {
+  label: string;
+  detail: string;
+}
+
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectChallenge {
+  title: string;
+  resolution: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -52,9 +67,14 @@ export interface ProjectItem {
   period: string;
   problem: string;
   solution: string;
+  overview: string;
   learned: string;
   highlights: string[];
   stack: string[];
+  metrics: ProjectMetric[];
+  architecture: ArchitectureStep[];
+  challenges: ProjectChallenge[];
+  outcomes: string[];
   githubUrl?: string;
   githubLabel?: string;
   liveUrl?: string;
@@ -207,6 +227,8 @@ export const portfolio = {
         'Untrusted .zip archives can overwrite system files via path traversal (ZIP Slip), exhaust disk/RAM with extreme compression ratios (ZIP Bombs), or conceal risky executable extensions.',
       solution:
         'Built a Python security utility using only the standard library that inspects archives before extraction, enforces strict policy limits, blocks traversal paths, warns on hidden or unsafe files, and exports SHA256 backed JSON audit reports through both a CLI and Tkinter GUI.',
+      overview:
+        'ArchiveGuard acts as a defensive preflight gate before untrusted .zip archives touch the filesystem. Instead of extracting first and cleaning up later, it inspects archive headers, resolves normalized target paths, checks cumulative uncompressed ceilings, and writes a verifiable SHA256 backed JSON report so both developers and analysts can review every decision.',
       learned:
         'Defensive archive parsing means validating every entry path and uncompressed ceiling before a single byte hits disk.',
       highlights: [
@@ -216,6 +238,36 @@ export const portfolio = {
         '100 MB single file cap & depth 5',
       ],
       stack: ['Python', 'Standard Library', 'Tkinter GUI', 'CLI', 'JSON Audit Reports'],
+      metrics: [
+        { value: '100:1', label: 'Max compression ratio' },
+        { value: '500 MB', label: 'Total uncompressed cap' },
+        { value: '10,000', label: 'Max file entries' },
+        { value: '0', label: 'External dependencies' },
+      ],
+      architecture: [
+        { label: 'ZIP Input', detail: 'CLI arg or GUI picker' },
+        { label: 'Path Guard', detail: 'Blocks traversal & depth > 5' },
+        { label: 'Quota Check', detail: 'Ratio, count & size caps' },
+        { label: 'Safe Extract', detail: 'Writes approved entries only' },
+        { label: 'JSON Audit', detail: 'SHA256 hash & policy log' },
+      ],
+      challenges: [
+        {
+          title: 'Preventing sneaky path traversal across platforms',
+          resolution:
+            'Normalized every member path against the resolved destination root before extracting so relative jumps (..) and absolute paths are blocked immediately.',
+        },
+        {
+          title: 'Stopping ZIP bombs without exhausting RAM',
+          resolution:
+            'Tracked cumulative uncompressed bytes, per file size, compression ratio (100:1), and archive depth (5) from member metadata before writing data to disk.',
+        },
+      ],
+      outcomes: [
+        'Ships with both a scriptable CLI and an approachable Tkinter desktop interface.',
+        'Exports structured JSON audit logs containing SHA256 checksums and enforced policy thresholds.',
+        'Runs anywhere Python is installed with zero third party package risk.',
+      ],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/ArchiveGuard',
       githubLabel: 'View on GitHub',
       screenshots: [
@@ -245,6 +297,8 @@ export const portfolio = {
         'Managing privileged accounts safely requires separating duties across roles, never storing plaintext credentials, maintaining traceable logs, and avoiding concurrency deadlocks under parallel monitoring.',
       solution:
         'Engineered a console based Java (JDK 17+) application implementing role based access control (ADMIN, OFFICER, USER), salted PBKDF2 password hashing, timestamped audit logging persisted to disk, exception handling, multithreaded monitoring, and deadlock prevention using a consistent lock order.',
+      overview:
+        'Built to practice real world secure backend fundamentals in pure Java without frameworks. Every action passes through role authorization, credentials are protected with per user salted PBKDF2 hashing, events are persisted to timestamped audit files, and concurrent worker threads acquire shared locks in a deterministic order to avoid deadlocks.',
       learned:
         'Consistent lock ordering turns subtle race and deadlock bugs into predictable, auditable control flow.',
       highlights: [
@@ -254,6 +308,36 @@ export const portfolio = {
         'Multithreaded lock order demo',
       ],
       stack: ['Java (JDK 17+)', 'PBKDF2', 'RBAC', 'Multithreading', 'Audit Logging'],
+      metrics: [
+        { value: '3 Roles', label: 'ADMIN, OFFICER, USER' },
+        { value: 'PBKDF2', label: 'Salted password hashing' },
+        { value: 'JDK 17+', label: 'Zero external libraries' },
+        { value: 'Disk Log', label: 'Timestamped audit trail' },
+      ],
+      architecture: [
+        { label: 'Console Auth', detail: 'Login & input validation' },
+        { label: 'PBKDF2 Hash', detail: 'Salted credential check' },
+        { label: 'RBAC Gate', detail: 'ADMIN, OFFICER, USER' },
+        { label: 'Lock Manager', detail: 'Ordered thread locking' },
+        { label: 'Audit Store', detail: 'Timestamped file logs' },
+      ],
+      challenges: [
+        {
+          title: 'Avoiding plaintext password exposure',
+          resolution:
+            'Generated unique random salts and applied PBKDF2 hashing so stored user records never hold reversible credentials.',
+        },
+        {
+          title: 'Eliminating deadlocks under parallel monitoring',
+          resolution:
+            'Enforced a strict global lock acquisition hierarchy across concurrent threads so circular wait conditions cannot form.',
+        },
+      ],
+      outcomes: [
+        'Demonstrates separation of duties across three distinct access tiers.',
+        'Maintains a persistent, readable audit log of logins and administrative actions.',
+        'Compiles and runs directly with standard javac and java commands.',
+      ],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/Security-Management-System',
       githubLabel: 'View on GitHub',
       screenshots: [
@@ -283,6 +367,8 @@ export const portfolio = {
         'Capturing real time heart rate readings on a portable wearable requires compact low power hardware paired with an accessible remote monitoring view.',
       solution:
         'Designed a Li ion powered wearable combining an ESP32 microcontroller and MAX30102 sensor to track heart rate in real time, streaming telemetry to a ThingSpeak dashboard with a companion web interface deployed on Vercel.',
+      overview:
+        'Developed as my ECE Diploma capstone project bridging embedded hardware and cloud web apps. The wearable strap houses a compact Li ion power path, an ESP32 running Wi Fi telemetry firmware, and a MAX30102 optical pulse sensor sending continuous readings to ThingSpeak while a companion Vercel web UI displays live metrics and trend charts.',
       learned:
         'End to end IoT reliability depends as much on power regulation and clean telemetry transport as on sensor code.',
       highlights: [
@@ -292,6 +378,35 @@ export const portfolio = {
         'Companion Vercel web UI',
       ],
       stack: ['ESP32', 'MAX30102', 'C', 'Arduino IDE', 'ThingSpeak', 'Vercel'],
+      metrics: [
+        { value: 'ESP32', label: 'Wi Fi MCU platform' },
+        { value: 'MAX30102', label: 'Optical pulse sensor' },
+        { value: 'Li ion', label: 'Portable battery power' },
+        { value: 'Cloud UI', label: 'ThingSpeak + Vercel' },
+      ],
+      architecture: [
+        { label: 'MAX30102', detail: 'Optical pulse & SpO2 read' },
+        { label: 'ESP32 MCU', detail: 'Sampling & Wi Fi packet' },
+        { label: 'ThingSpeak', detail: 'Cloud channel ingestion' },
+        { label: 'Vercel Web UI', detail: 'Live dashboard & trends' },
+      ],
+      challenges: [
+        {
+          title: 'Keeping a portable prototype compact and stable',
+          resolution:
+            'Mounted the ESP32, sensor module, and Li ion cell cleanly onto a wrist strap enclosure with careful wiring layout.',
+        },
+        {
+          title: 'Bridging raw sensor telemetry to a browser UI',
+          resolution:
+            'Routed structured readings through ThingSpeak APIs so the companion Vercel dashboard updates smoothly without direct device exposure.',
+        },
+      ],
+      outcomes: [
+        'Demonstrated full hardware to cloud data flow during diploma evaluation.',
+        'Delivered both a physical wearable prototype and an accessible web monitoring dashboard.',
+        'Built practical debugging skills across I2C sensors, power stability, and REST telemetry.',
+      ],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/Health-Monitoring-Website',
       githubLabel: 'Web UI Repo',
       screenshots: [
@@ -321,6 +436,8 @@ export const portfolio = {
         'Quick tabletop measurements often benefit from a compact, standalone non contact readout that switches easily between metric and imperial units.',
       solution:
         'Built an enclosed real time distance measurement device using an Arduino Uno, HC SR04 ultrasonic sensor, and an I2C 128×64 OLED display, with a push button to cycle between centimeters, inches, meters, and feet.',
+      overview:
+        'A standalone non contact bench measurement tool built around precise echo timing. Pressing a single tactile button switches display units live without reprogramming, while the black enclosure keeps the wiring protected and ready for everyday tabletop measurements.',
       learned:
         'Pairing simple echo timing firmware with tactile unit switching and an enclosure makes a bench circuit genuinely usable.',
       highlights: [
@@ -330,6 +447,34 @@ export const portfolio = {
         '2–400 cm nominal sensor range',
       ],
       stack: ['Arduino Uno', 'HC-SR04', 'I2C OLED (128×64)', 'C', 'Embedded'],
+      metrics: [
+        { value: '2–400 cm', label: 'Nominal sensor range' },
+        { value: '4 Units', label: 'cm, in, m, ft switching' },
+        { value: '128×64', label: 'I2C OLED resolution' },
+        { value: '5 V USB', label: 'Type B power input' },
+      ],
+      architecture: [
+        { label: 'HC-SR04', detail: 'Trigger D9 / Echo D10' },
+        { label: 'Arduino Uno', detail: 'Echo timing & conversion' },
+        { label: 'Unit Button', detail: 'Pin D2 cycles 4 units' },
+        { label: 'I2C OLED', detail: 'A4/A5 128×64 readout' },
+      ],
+      challenges: [
+        {
+          title: 'Smooth unit switching without erratic bounce',
+          resolution:
+            'Handled tactile push button state changes cleanly on pin D2 to cycle centimeters, inches, meters, and feet predictably.',
+        },
+        {
+          title: 'Moving from breadboard wires to a usable device',
+          resolution:
+            'Packaged the Arduino Uno, sensor window, OLED screen, and USB Type B power port inside a compact black enclosure.',
+        },
+      ],
+      outcomes: [
+        'Accurate quick tabletop readings verified directly beside a physical metal ruler.',
+        'Clean enclosed hardware build ready for repeatable bench demonstrations.',
+      ],
       githubUrl: 'https://github.com/Nagarajan-Marisamy/Ultrasonic-Distance-measurement-device',
       githubLabel: 'View on GitHub',
       screenshots: [

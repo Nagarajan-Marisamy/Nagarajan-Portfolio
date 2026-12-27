@@ -124,6 +124,9 @@ export function Navbar() {
     if (location.pathname === '/') {
       return item.sectionId === activeSection;
     }
+    if (item.to === '/projects' && location.pathname.startsWith('/projects/')) {
+      return true;
+    }
     return item.match.includes(location.pathname);
   };
 
