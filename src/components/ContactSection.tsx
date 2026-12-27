@@ -1,23 +1,17 @@
-import { useRef, useState, type FormEvent } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
+import { useState, type FormEvent } from 'react';
 import {
-  AddressBook,
   ArrowSquareOut,
   Check,
   Copy,
-  DownloadSimple,
   EnvelopeSimple,
   GithubLogo,
   Globe,
   LinkedinLogo,
   PaperPlaneRight,
-  QrCode,
 } from '@phosphor-icons/react';
 import { portfolio } from '../data/portfolio';
 import { MagneticButton } from './MagneticButton';
 import { Reveal } from './Reveal';
-
-const PORTFOLIO_URL = 'https://nagarajan.nexavanta.me/';
 
 type FormStatus = 'idle' | 'submitting' | 'sent' | 'mailto' | 'error';
 
@@ -41,64 +35,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
   const [lastSentAt, setLastSentAt] = useState(0);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-  const [vcardSaved, setVcardSaved] = useState(false);
-  const qrWrapRef = useRef<HTMLDivElement>(null);
   const HeadingTag = asSection ? 'h2' : 'h1';
-
-  const handleDownloadVCard = () => {
-    const vcard = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'N:M;Nagarajan;;;',
-      'FN:Nagarajan M',
-      'ORG:Nexavanta Tech Solutions',
-      'TITLE:Co-Founder & B.Tech IT Student',
-      `EMAIL;TYPE=INTERNET:${portfolio.contact.email}`,
-      `URL:${PORTFOLIO_URL}`,
-      `ADR;TYPE=WORK:;;Coimbatore;Tamil Nadu;;India`,
-      `NOTE:Cybersecurity, Python, Cloud & Embedded Systems | LinkedIn: ${portfolio.contact.linkedin} | GitHub: ${portfolio.contact.github}`,
-      'END:VCARD',
-    ].join('\r\n');
-
-    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Nagarajan-M.vcf';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    setVcardSaved(true);
-    window.setTimeout(() => setVcardSaved(false), 2200);
-  };
-
-  const handleDownloadQR = () => {
-    const svg = qrWrapRef.current?.querySelector('svg');
-    if (!svg) return;
-    const serialized = new XMLSerializer().serializeToString(svg);
-    const img = new Image();
-    img.onload = () => {
-      const size = 512;
-      const pad = 40;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, size, size);
-      ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
-      const pngUrl = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.href = pngUrl;
-      link.download = 'Nagarajan-M-Portfolio-QR.png';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    };
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(serialized)}`;
-  };
 
   const handleCopy = async () => {
     try {
@@ -215,24 +152,6 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
 
                   <button
                     type="button"
-                    onClick={handleDownloadVCard}
-                    className="btn-press button-sm inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#7c3aed]/35 bg-[#7c3aed]/10 px-4 py-2 text-[#6d28d9] hover:border-[#7c3aed]/60 cursor-pointer"
-                  >
-                    {vcardSaved ? (
-                      <>
-                        <Check className="h-4 w-4 text-[#059669]" weight="regular" aria-hidden="true" />
-                        <span>Saved contact</span>
-                      </>
-                    ) : (
-                      <>
-                        <AddressBook className="h-4 w-4" weight="regular" aria-hidden="true" />
-                        <span>Save contact (.vcf)</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
                     onClick={handleCopy}
                     className="btn-press caption-4 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
                   >
@@ -306,40 +225,6 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                     </div>
                     <ArrowSquareOut className="h-4 w-4 text-[var(--text-muted)] shrink-0" weight="regular" aria-hidden="true" />
                   </a>
-                </div>
-
-                {/* Scannable portfolio QR card for campus drives, hackathons & meetings */}
-                <div className="surface-elevated flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-[var(--border-subtle)] p-4">
-                  <div
-                    ref={qrWrapRef}
-                    className="shrink-0 rounded-xl border border-[var(--border-subtle)] bg-white p-2.5 shadow-sm"
-                    aria-label="QR code for nagarajan.nexavanta.me"
-                  >
-                    <QRCodeSVG
-                      value={PORTFOLIO_URL}
-                      size={104}
-                      level="M"
-                      fgColor="#0f172a"
-                      bgColor="#ffffff"
-                    />
-                  </div>
-                  <div className="min-w-0 space-y-2 text-center sm:text-left">
-                    <p className="title-4 inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                      <QrCode className="h-4 w-4 text-[#0e7490]" weight="regular" aria-hidden="true" />
-                      Scan portfolio QR
-                    </p>
-                    <p className="caption-5 text-[var(--text-muted)]">
-                      Handy for campus placement drives, hackathons, and Nexavanta meetings.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleDownloadQR}
-                      className="btn-press button-xsm inline-flex items-center gap-1.5 rounded-full border border-[#0891b2]/35 bg-[#06b6d4]/10 px-3 py-1.5 text-[#0e7490] hover:border-[#0891b2]/60 cursor-pointer"
-                    >
-                      <DownloadSimple className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
-                      <span>Download QR (PNG)</span>
-                    </button>
-                  </div>
                 </div>
               </div>
 
