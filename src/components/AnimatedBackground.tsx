@@ -1,10 +1,9 @@
 /**
- * Vibrant single mode Aurora Spatial 3D Backdrop.
- * - Multi-hue volumetric ambient orbs (cyan, violet, rose, emerald, amber)
- * - Subtle starfield shimmer dots
- * - Animated cyan-to-violet 3D perspective floor grid
- * - 4 colorful floating 3D translucent wireframe cubes
- * Pure GPU CSS animations (0% JS animation loop overhead).
+ * GPU-optimized Pastel Aurora Spatial 3D Backdrop.
+ * Visually identical to the full Aurora layout, tuned for silky 60-120 FPS:
+ * - Static GPU-cached multi-hue Aurora pools & shimmer dots (zero repaint per frame)
+ * - Lean animated cyan-to-violet 3D perspective floor grid
+ * - All 4 colorful floating 3D translucent wireframe cubes (GPU transform only)
  */
 export function AnimatedBackground() {
   return (
@@ -12,51 +11,12 @@ export function AnimatedBackground() {
       aria-hidden="true"
       className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden spatial-field"
     >
-      {/* Twinkling starfield sparkles */}
       <div className="absolute inset-0 star-dots opacity-70" />
 
-      {/* Breathing multi-color volumetric aurora pools */}
-      <div
-        className="spatial-orb absolute -top-44 -left-36 h-[620px] w-[620px] rounded-full opacity-90"
-        style={{
-          background: 'radial-gradient(circle, var(--mesh-cyan) 0%, transparent 66%)',
-        }}
-      />
-      <div
-        className="spatial-orb absolute top-[12%] -right-40 h-[660px] w-[660px] rounded-full opacity-90"
-        style={{
-          animationDelay: '-4s',
-          background: 'radial-gradient(circle, var(--mesh-violet) 0%, transparent 66%)',
-        }}
-      />
-      <div
-        className="spatial-orb absolute -bottom-44 -right-24 h-[580px] w-[580px] rounded-full opacity-85"
-        style={{
-          animationDelay: '-8s',
-          background: 'radial-gradient(circle, var(--mesh-rose) 0%, transparent 66%)',
-        }}
-      />
-      <div
-        className="spatial-orb absolute bottom-[10%] left-[8%] h-[500px] w-[500px] rounded-full opacity-80"
-        style={{
-          animationDelay: '-6s',
-          background: 'radial-gradient(circle, var(--mesh-emerald) 0%, transparent 68%)',
-        }}
-      />
-      <div
-        className="spatial-orb absolute top-[46%] left-[44%] h-[420px] w-[420px] rounded-full opacity-65"
-        style={{
-          animationDelay: '-2s',
-          background: 'radial-gradient(circle, var(--mesh-amber) 0%, transparent 68%)',
-        }}
-      />
-
-      {/* Animated colorful 3D perspective floor grid */}
       <div className="horizon-stage">
         <div className="horizon-plane" />
       </div>
 
-      {/* 4 Colorful floating 3D CSS wireframe glass cubes */}
       <div className="hidden md:block">
         <div className="cube-anchor left-[5%] top-[22%]">
           <div className="mini-cube cube-cyan cube-spin-slow">

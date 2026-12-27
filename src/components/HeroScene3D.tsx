@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-const PARTICLE_COUNT = 160;
+const PARTICLE_COUNT = 110;
 const MAX_TILT = 0.28;
 
 /**
@@ -162,7 +162,7 @@ function AuroraGyroShield() {
           {/* Ring A — Electric Cyan */}
           <group ref={ringARef} rotation={[Math.PI * 0.42, 0.28, 0]}>
             <mesh>
-              <torusGeometry args={[1.76, 0.024, 8, 72]} />
+              <torusGeometry args={[1.76, 0.024, 6, 48]} />
               <meshPhongMaterial color="#06b6d4" emissive="#0891b2" emissiveIntensity={0.28} specular="#ffffff" shininess={140} transparent opacity={0.86} />
             </mesh>
             <mesh position={[1.76, 0, 0]}>
@@ -174,7 +174,7 @@ function AuroraGyroShield() {
           {/* Ring B — Electric Violet */}
           <group ref={ringBRef} rotation={[-Math.PI * 0.36, -0.34, 0.2]}>
             <mesh>
-              <torusGeometry args={[2.04, 0.018, 8, 72]} />
+              <torusGeometry args={[2.04, 0.018, 6, 48]} />
               <meshPhongMaterial color="#7c3aed" emissive="#7c3aed" emissiveIntensity={0.26} specular="#ffffff" shininess={130} transparent opacity={0.82} />
             </mesh>
             <mesh position={[-2.04, 0, 0]}>
@@ -186,7 +186,7 @@ function AuroraGyroShield() {
           {/* Ring C — Vivid Rose */}
           <group ref={ringCRef} rotation={[0.25, Math.PI * 0.48, -0.25]}>
             <mesh>
-              <torusGeometry args={[2.28, 0.014, 8, 72]} />
+              <torusGeometry args={[2.28, 0.014, 6, 48]} />
               <meshBasicMaterial color="#e11d48" transparent opacity={0.62} />
             </mesh>
             <mesh position={[0, 2.28, 0]}>
@@ -246,7 +246,7 @@ interface HeroScene3DProps {
 export default function HeroScene3D({ active }: HeroScene3DProps) {
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       frameloop={active ? 'always' : 'never'}
       camera={{ position: [0, 0, 5.4], fov: 44 }}
       gl={{

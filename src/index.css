@@ -13,18 +13,18 @@
   color-scheme: light;
 
   --bg-page: #eef3ff;
-  --bg-surface: rgba(255, 255, 255, 0.72);
-  --bg-surface-elevated: rgba(255, 255, 255, 0.88);
-  --bg-panel-hover: rgba(255, 255, 255, 0.95);
-  --bg-glass: rgba(255, 255, 255, 0.76);
-  --bg-drawer: rgba(244, 247, 255, 0.94);
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bg-panel-hover: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-drawer: rgba(244, 247, 255, 0.96);
 
-  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.085);
   --border-strong: rgba(15, 23, 42, 0.16);
   --border-accent: rgba(8, 145, 178, 0.42);
-  --glass-highlight: rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 20px 50px -22px rgba(79, 70, 229, 0.16), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
-  --glass-shadow-hover: 0 28px 64px -22px rgba(79, 70, 229, 0.24), 0 0 28px -10px rgba(6, 182, 212, 0.22);
+  --glass-highlight: rgba(255, 255, 255, 0.98);
+  --glass-shadow: 0 16px 38px -20px rgba(79, 70, 229, 0.16), 0 4px 14px -8px rgba(15, 23, 42, 0.07);
+  --glass-shadow-hover: 0 22px 46px -20px rgba(79, 70, 229, 0.22), 0 6px 18px -8px rgba(6, 182, 212, 0.18);
   --tilt-sheen: rgba(255, 255, 255, 0.65);
 
   --text-primary: #0f172a;
@@ -156,38 +156,35 @@
   background-image: linear-gradient(90deg, #06b6d4 0%, #10b981 26%, #7c3aed 58%, #e11d48 82%, #f59e0b 100%);
 }
 
-/* ============================================================================
-   Bright Frosted Spatial Glass Surfaces
-   ============================================================================ */
+/* Luminous frosted-look cards WITHOUT per-card backdrop-filter GPU readbacks */
 .surface-card {
   background-color: var(--bg-surface);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--border-subtle);
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
-  transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .surface-card:hover {
+  background-color: var(--bg-panel-hover);
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover);
 }
 
 .surface-elevated {
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 18px -10px rgba(79, 70, 229, 0.14);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 16px -10px rgba(79, 70, 229, 0.12);
 }
 
+/* True backdrop blur kept strictly on the 1 floating navbar & drawer */
 .glass-nav {
   background-color: var(--bg-glass);
-  backdrop-filter: blur(28px) saturate(185%);
-  -webkit-backdrop-filter: blur(28px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 18px 42px -18px rgba(79, 70, 229, 0.28),
-    0 4px 16px -8px rgba(15, 23, 42, 0.12);
+    0 14px 34px -16px rgba(79, 70, 229, 0.24),
+    0 4px 12px -6px rgba(15, 23, 42, 0.1);
 }
 
 .nav-active-pill {
@@ -199,11 +196,11 @@
 
 .drawer-surface {
   background-color: var(--bg-drawer);
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
 }
 
-/* Luminous Pastel Aurora Light Field */
+/* Single static GPU-cached Pastel Aurora light field (zero repaint per frame) */
 .spatial-field {
   background-color: var(--bg-page);
   background-image:
@@ -212,16 +209,8 @@
     radial-gradient(54% 48% at 84% 86%, var(--mesh-rose) 0%, transparent 62%),
     radial-gradient(50% 46% at 16% 84%, var(--mesh-emerald) 0%, transparent 64%),
     radial-gradient(46% 42% at 50% 48%, var(--mesh-amber) 0%, transparent 68%);
-}
-
-@keyframes spatialBreathe {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(18px, -22px, 0) scale(1.06); }
-}
-
-.spatial-orb {
-  will-change: transform;
-  animation: spatialBreathe 12s ease-in-out infinite alternate;
+  transform: translateZ(0);
+  contain: strict;
 }
 
 /* Subtle shimmering pearl/color sparkles */
@@ -257,16 +246,16 @@
 
 .horizon-plane {
   position: absolute;
-  left: -60%;
-  right: -60%;
-  top: 46%;
-  height: 160%;
+  left: -30%;
+  right: -30%;
+  top: 48%;
+  height: 120%;
   transform-origin: center top;
   background-image:
-    linear-gradient(to right, rgba(6, 182, 212, 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(124, 58, 237, 0.24) 1px, transparent 1px);
+    linear-gradient(to right, rgba(6, 182, 212, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.22) 1px, transparent 1px);
   background-size: 64px 64px;
-  animation: gridForward 3s linear infinite;
+  animation: gridForward 3.6s linear infinite;
   will-change: transform;
 }
 
@@ -405,13 +394,14 @@
   height: 0;
 }
 
-/* Smooth GPU 3D spatial tilt container */
+/* Smooth GPU 3D spatial tilt container (only allocates layer on hover) */
 .tilt-card {
-  will-change: transform;
   transform-style: preserve-3d;
-  transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-card:hover {
+  will-change: transform;
 }
 
 /* Skip to content link */

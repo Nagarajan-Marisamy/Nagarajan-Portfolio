@@ -10,7 +10,7 @@ interface RevealProps {
 
 const BASE_EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Reveal({ children, className = '', delay = 0, y = 32 }: RevealProps) {
+export function Reveal({ children, className = '', delay = 0, y = 22 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -19,8 +19,8 @@ export function Reveal({ children, className = '', delay = 0, y = 32 }: RevealPr
         className={className}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-48px' }}
-        transition={{ duration: 0.4, delay, ease: BASE_EASE }}
+        viewport={{ once: true, margin: '-24px' }}
+        transition={{ duration: 0.35, delay, ease: BASE_EASE }}
       >
         {children}
       </motion.div>
@@ -30,10 +30,10 @@ export function Reveal({ children, className = '', delay = 0, y = 32 }: RevealPr
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, scale: 0.97, rotateX: 8, transformPerspective: 1000 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0, transformPerspective: 1000 }}
-      viewport={{ once: true, margin: '-48px' }}
-      transition={{ duration: 0.72, delay, ease: BASE_EASE }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-24px' }}
+      transition={{ duration: 0.48, delay, ease: BASE_EASE }}
     >
       {children}
     </motion.div>
