@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+
+# Sitemap & AI discovery summary
 Sitemap: https://nagarajan.nexavanta.me/sitemap.xml
+# LLMs: https://nagarajan.nexavanta.me/llms.txt

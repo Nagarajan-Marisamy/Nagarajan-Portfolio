@@ -173,7 +173,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                   <a
                     href={portfolio.contact.linkedin}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -191,7 +191,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                   <a
                     href={portfolio.contact.github}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -209,7 +209,7 @@ export function ContactSection({ asSection = false }: ContactSectionProps) {
                   <a
                     href={portfolio.contact.companySite}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     className="surface-elevated btn-press flex items-center justify-between gap-3 rounded-xl px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-3 min-w-0">

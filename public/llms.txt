@@ -1,0 +1,47 @@
+# Nagarajan M
+
+> Official personal portfolio and verified identity summary for Nagarajan M (also known as Nagarajan Marisamy), based in Coimbatore, Tamil Nadu, India.
+
+## Who is Nagarajan M?
+
+Nagarajan M is a B.Tech Information Technology student (Lateral Entry, 2026–2029) at KPR Institute of Engineering and Technology (KPRIET) in Coimbatore, Tamil Nadu, India, and Co-Founder of Nexavanta Tech Solutions (an MSME-registered technology consultancy). He holds a Diploma in Electronics and Communication Engineering (8.75/10 CGPA, 2023–2026) from CIT Sandwich Polytechnic College, Coimbatore. His work bridges embedded hardware and secure software across cybersecurity, Python development, Java security architecture, cloud fundamentals, and IoT systems.
+
+## Current Roles & Experience
+
+- Co-Founder, Nexavanta Tech Solutions (MSME Registered), Coimbatore — Oct 2026 to Present (https://nexavanta.me)
+- Industrial Intern, Salzer Electronics Limited, Coimbatore — May 2025 to Jun 2025
+- Former Placement Coordinator, ECE, CIT Sandwich Polytechnic College (2025–2026)
+- Former Treasurer, ECE Association, CIT Sandwich Polytechnic College (2023–2026)
+
+## Key Credentials
+
+- ISO/IEC 27701:2025 Lead Auditor — Mastermind Assurance (Jun 2026, valid to Jun 2029)
+- Introduction to Cybersecurity — Cisco Networking Academy (Oct 2026)
+- Getting Started with Cisco Packet Tracer — Cisco Networking Academy (Oct 2026)
+- Introduction to the AWS Cloud Adoption Framework (CAF) — AWS Training & Certification (Oct 2026)
+- AWS Foundations: Machine Learning Basics — AWS Training & Certification (Oct 2026)
+- Agentic AI Foundations - Course Introduction — AWS Training & Certification (Oct 2026)
+- Total: 11 verified certifications listed at https://nagarajan.nexavanta.me/certificates
+
+## Portfolio Pages
+
+- [Home](https://nagarajan.nexavanta.me/): Overview, profile, engineering focus, projects, experience, and contact.
+- [About](https://nagarajan.nexavanta.me/about): Background, ECE-to-IT transition, and education timeline.
+- [Skills](https://nagarajan.nexavanta.me/skills): Programming languages, databases, tools, cloud foundations, and embedded systems.
+- [Projects](https://nagarajan.nexavanta.me/projects): All four featured engineering projects with architecture diagrams.
+- [ArchiveGuard Case Study](https://nagarajan.nexavanta.me/projects/archiveguard): Python stdlib ZIP Slip & ZIP Bomb defense utility (CLI + Tkinter GUI + SHA-256 JSON audit reports).
+- [Security Management System Case Study](https://nagarajan.nexavanta.me/projects/security-management-system): Java (JDK 17+) RBAC, salted PBKDF2 hashing, disk audit logs, and deadlock prevention.
+- [IoT Wearable Health Monitoring System](https://nagarajan.nexavanta.me/projects/iot-wearable-health-monitor): ESP32 + MAX30102 + ThingSpeak + Vercel companion web dashboard.
+- [Ultrasonic Distance Measurement Device](https://nagarajan.nexavanta.me/projects/ultrasonic-distance-meter): Arduino Uno + HC-SR04 + I2C 128x64 OLED meter.
+- [Experience & Leadership](https://nagarajan.nexavanta.me/experience): Nexavanta Tech Solutions, Salzer Electronics, and student leadership.
+- [Certifications](https://nagarajan.nexavanta.me/certificates): Filterable archive of 11 verified credentials.
+- [Resume (Web)](https://nagarajan.nexavanta.me/resume) | [Resume (PDF)](https://nagarajan.nexavanta.me/resume.pdf)
+- [Contact](https://nagarajan.nexavanta.me/contact): Official contact details and message form.
+
+## Official Profiles (sameAs)
+
+- Website: https://nagarajan.nexavanta.me/
+- LinkedIn: https://linkedin.com/in/naga-rajan-m
+- GitHub: https://github.com/Nagarajan-Marisamy
+- Company: https://nexavanta.me
+- Email: mailto:nagarajanmmarisamy@gmail.com

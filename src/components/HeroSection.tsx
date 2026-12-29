@@ -175,7 +175,7 @@ export function HeroSection() {
               <a
                 href={portfolio.contact.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
                 <LinkedinLogo className="h-4 w-4 text-[#2563eb]" weight="regular" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function HeroSection() {
               <a
                 href={portfolio.contact.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="link-underline inline-flex items-center gap-1.5 hover:text-[var(--text-primary)]"
               >
                 <GithubLogo className="h-4 w-4 text-[#7c3aed]" weight="regular" aria-hidden="true" />

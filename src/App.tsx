@@ -11,7 +11,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { HomePage } from './pages/HomePage';
 import { portfolio } from './data/portfolio';
-import { getRouteTitle, routeLoaders } from './routes';
+import { getRouteMeta, routeLoaders } from './routes';
 
 const ExperiencePage = lazy(routeLoaders.experience);
 const CertificatesPage = lazy(routeLoaders.certificates);
@@ -21,6 +21,11 @@ const NotFoundPage = lazy(routeLoaders.notFound);
 
 const SITE_ORIGIN = 'https://nagarajan.nexavanta.me';
 const BASE_EASE = [0.22, 1, 0.36, 1] as const;
+
+function setMetaTag(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) el.setAttribute('content', content);
+}
 
 function RouteLoader() {
   return (
@@ -43,11 +48,27 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    document.title = getRouteTitle(location.pathname, portfolio.certificates.length);
+
+    const cleanPath =
+      location.pathname !== '/' && location.pathname.endsWith('/')
+        ? location.pathname.slice(0, -1)
+        : location.pathname;
+    const canonicalUrl = `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
+    const meta = getRouteMeta(cleanPath, portfolio.certificates.length);
+
+    document.title = meta.title;
+    setMetaTag('meta[name="description"]', meta.description);
+    setMetaTag('meta[name="robots"]', meta.robots);
+    setMetaTag('meta[name="googlebot"]', meta.robots);
+    setMetaTag('meta[property="og:title"]', meta.title);
+    setMetaTag('meta[property="og:description"]', meta.description);
+    setMetaTag('meta[property="og:url"]', canonicalUrl);
+    setMetaTag('meta[name="twitter:title"]', meta.title);
+    setMetaTag('meta[name="twitter:description"]', meta.description);
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
-      canonical.href = `${SITE_ORIGIN}${location.pathname === '/' ? '/' : location.pathname}`;
+      canonical.href = canonicalUrl;
     }
   }, [location.pathname]);
 

@@ -132,7 +132,7 @@ export const portfolio = {
     availabilityLabel: 'Open to internships & campus placements',
     photo: {
       src: '/images/profile.webp',
-      alt: 'Portrait of Nagarajan M',
+      alt: 'Nagarajan M, B.Tech IT student at KPRIET and Co-Founder of Nexavanta Tech Solutions in Coimbatore',
       width: 576,
       height: 672,
     },

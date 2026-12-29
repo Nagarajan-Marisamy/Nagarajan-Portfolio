@@ -21,7 +21,7 @@ export function Footer() {
                 <a
                   href={portfolio.contact.companySite}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer me"
                   className="inline-flex items-center opacity-90 hover:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   aria-label="Visit Nexavanta Tech Solutions"
                 >
@@ -64,7 +64,7 @@ export function Footer() {
                 <a
                   href={portfolio.contact.linkedin}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer me"
                   aria-label="LinkedIn profile"
                   className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#2563eb]/30 bg-[#3b82f6]/12 text-[#1d4ed8] hover:border-[#2563eb]/55"
                 >
@@ -73,7 +73,7 @@ export function Footer() {
                 <a
                   href={portfolio.contact.github}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer me"
                   aria-label="GitHub profile"
                   className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#7c3aed]/30 bg-[#8b5cf6]/12 text-[#6d28d9] hover:border-[#7c3aed]/55"
                 >
