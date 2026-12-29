@@ -82,21 +82,21 @@ const routes = [
   },
   {
     path: '/certifications',
-    title: 'Certifications — Nagarajan M | ISO/IEC 27701 Lead Auditor, Cisco & AWS',
+    title: 'Certifications — Nagarajan M | ISO/IEC 27701 Lead Auditor, Claude, Cisco & AWS',
     description:
-      'Highlighted credentials of Nagarajan M: ISO/IEC 27701:2025 Lead Auditor, Cisco Networking Academy Cybersecurity & Packet Tracer, and AWS Training & Certification.',
+      'Highlighted credentials of Nagarajan M: ISO/IEC 27701:2025 Lead Auditor, Claude Academy AI Fluency, Cisco Networking Academy Cybersecurity & Packet Tracer, and AWS Training & Certification.',
     heading: 'Certifications — Nagarajan M',
     summary:
-      '11 verified credentials led by ISO/IEC 27701:2025 Lead Auditor (Mastermind Assurance), Cisco Networking Academy, and AWS Training & Certification.',
+      '12 verified credentials led by ISO/IEC 27701:2025 Lead Auditor (Mastermind Assurance), Claude Academy (AI Fluency: Framework and foundations), Cisco Networking Academy, and AWS Training & Certification.',
   },
   {
     path: '/certificates',
-    title: 'All Certifications (11) — Nagarajan M',
+    title: 'All Certifications (12) — Nagarajan M',
     description:
-      'Browse all 11 verified certifications earned by Nagarajan M across privacy auditing, cybersecurity, AWS cloud, networking, and embedded electronics.',
-    heading: 'All 11 Certifications — Nagarajan M',
+      'Browse all 12 verified certifications earned by Nagarajan M across privacy auditing, AI fluency, cybersecurity, AWS cloud, networking, and embedded electronics.',
+    heading: 'All 12 Certifications — Nagarajan M',
     summary:
-      'Complete archive of 11 verified credentials including ISO/IEC 27701:2025 Lead Auditor, Cisco Cybersecurity & Packet Tracer, AWS Foundations, PCB Design, Microsoft Digital Skills, and IBM SkillsBuild.',
+      'Complete archive of 12 verified credentials including ISO/IEC 27701:2025 Lead Auditor, Claude Academy AI Fluency, Cisco Cybersecurity & Packet Tracer, AWS Foundations, PCB Design, Microsoft Digital Skills, and IBM SkillsBuild.',
   },
   {
     path: '/contact',
